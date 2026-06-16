@@ -1,0 +1,153 @@
+@extends('layouts.app')
+
+@section('title', 'EcoSystem - PT Adil Makmur Sentosa')
+
+@section('content')
+@include('partials.header')
+
+@php
+$rdfImages = [
+'https://adilmakmursentosa.co.id/wp-content/uploads/2025/01/rdf-4.png',
+'https://adilmakmursentosa.co.id/wp-content/uploads/2025/01/rdf-5.png',
+'https://adilmakmursentosa.co.id/wp-content/uploads/2025/01/rdf-1.png',
+'https://adilmakmursentosa.co.id/wp-content/uploads/2025/01/rdf-2.png',
+'https://adilmakmursentosa.co.id/wp-content/uploads/2025/01/rdf-3.png',
+];
+$clientLogos = [
+'https://adilmakmursentosa.co.id/wp-content/uploads/2025/02/PLTU-tanjung-jati-768x672.png',
+'https://adilmakmursentosa.co.id/wp-content/uploads/2025/02/merdeka-copper-gold-768x672.png',
+'https://adilmakmursentosa.co.id/wp-content/uploads/2025/02/pt-scm-768x672.png',
+'https://adilmakmursentosa.co.id/wp-content/uploads/2025/02/j-resources-768x672.png',
+'https://adilmakmursentosa.co.id/wp-content/uploads/2025/02/pt-madhani-talatah-768x672.png',
+'https://adilmakmursentosa.co.id/wp-content/uploads/2025/02/pt-bukit-makmur-768x672.png',
+'https://adilmakmursentosa.co.id/wp-content/uploads/2025/02/darul-quran-ungaran-768x672.png',
+'https://adilmakmursentosa.co.id/wp-content/uploads/2025/02/darul-quran-cikarang-768x672.png',
+];
+@endphp
+
+<section class="relative min-h-[720px] overflow-hidden">
+    <video class="absolute inset-0 h-full w-full object-cover" preload="auto" playsinline autoplay muted loop>
+        <source src="https://adilmakmursentosa.co.id/wp-content/uploads/2025/01/Profile-Hero-Banner-compress.mp4" type="video/mp4">
+    </video>
+    <div class="absolute inset-0 bg-[#0B2F23]/70"></div>
+    <div class="eco-container relative grid min-h-[720px] items-center py-20 text-white">
+        <div class="max-w-4xl">
+            <span class="eco-badge mb-6 bg-white/12 text-[#26E6A3]"><i data-lucide="shield-check" class="h-4 w-4"></i> PT Adil Makmur Sentosa</span>
+            <h1 class="text-4xl font-extrabold leading-tight md:text-6xl">Harmonisasi antara Industri, Energi & Konservasi Lingkungan</h1>
+            <p class="mt-6 max-w-3xl text-base leading-8 text-white/82 md:text-lg">
+                Kami bergerak dalam usaha instalasi pengolahan air, pengelolaan limbah B3 dan non B3, serta pekerjaan sipil konstruksi, dengan konsep layanan dan usaha berbasis integrated logistic & water management system.
+            </p>
+            <div class="mt-9 flex flex-wrap gap-3">
+                <a href="#visi-misi" class="eco-btn bg-[#26E6A3] px-6 py-4 text-[#0B2F23]">Lihat Visi Misi <i data-lucide="arrow-right" class="h-5 w-5"></i></a>
+                <a href="/products" class="eco-btn border border-white/25 bg-white/10 px-6 py-4 text-white hover:bg-white/20">Produk Kami</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="border-y border-slate-200 bg-[#F8FAFC] py-8">
+    <div class="eco-container grid gap-4 md:grid-cols-4">
+        @foreach ([['recycle','Waste Management'], ['factory','Industrial Waste Processing'], ['droplets','Water Treatment System'], ['circle-dollar-sign','Green Economy']] as $item)
+        <div class="flex items-center gap-4 rounded-3xl bg-white p-5 shadow-sm">
+            <span class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#DCFCE7] text-[#166534]"><i data-lucide="{{ $item[0] }}" class="h-6 w-6"></i></span>
+            <strong class="text-sm leading-5 text-[#0F172A]">{{ $item[1] }}</strong>
+        </div>
+        @endforeach
+    </div>
+</section>
+
+<section id="visi-misi" class="py-24">
+    <div class="eco-container">
+        <div class="mb-12 flex flex-wrap items-end justify-between gap-6">
+            <div>
+                <span class="eco-badge">Visi Misi</span>
+                <h2 class="mt-4 max-w-3xl text-4xl font-extrabold tracking-tight text-[#0F172A] md:text-5xl">Layanan logistic dan waste management system terintegrasi.</h2>
+            </div>
+        </div>
+        <div class="grid gap-6 lg:grid-cols-2">
+            <article class="eco-card p-8">
+                <i data-lucide="eye" class="mb-6 h-11 w-11 text-[#10B981]"></i>
+                <h3 class="text-2xl font-extrabold text-[#0B2F23]">Visi</h3>
+                <p class="mt-4 leading-8 text-slate-600">Menjadi mitra bisnis yang terpercaya dengan menyediakan layanan logistic dan waste management system yang terintegrasi untuk mendukung tercapainya Green Economy bagi mitra kegiatan usaha yang berkelanjutan.</p>
+            </article>
+            <article class="eco-card p-8">
+                <i data-lucide="target" class="mb-6 h-11 w-11 text-[#10B981]"></i>
+                <h3 class="text-2xl font-extrabold text-[#0B2F23]">Misi</h3>
+                <p class="mt-4 leading-8 text-slate-600">Mengurangi limbah dengan cara mengolah berbagai macam limbah, mulai dari limbah organik dan non organik, limbah B3 dan non B3 industri & medis, serta limbah fly ash dan bottom ash (FABA), untuk dikelola dan dimanfaatkan kembali menjadi produk dengan nilai ekonomis tinggi.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section id="tentang" class="bg-[#F8FAFC] py-24">
+    <div class="eco-container">
+        <div class="mx-auto mb-12 max-w-3xl text-center">
+            <span class="eco-badge">About EcoSystem</span>
+            <h2 class="mt-4 text-4xl font-extrabold tracking-tight text-[#0F172A] md:text-5xl">Green economy partner for responsible industrial growth.</h2>
+            <p class="mt-5 leading-8 text-slate-600">Dokumentasi pengolahan RDF dan pemanfaatan kembali material limbah untuk rantai nilai yang lebih bersih.</p>
+        </div>
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+            @foreach ($rdfImages as $image)
+            <div class="eco-card overflow-hidden">
+                <img class="h-56 w-full object-cover transition duration-500 hover:scale-105" src="{{ $image }}" alt="Dokumentasi RDF EcoSystem">
+            </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+
+<section class="bg-[#14532D] py-20 text-white">
+    <div class="eco-container">
+        <div class="mb-10 grid gap-6 lg:grid-cols-[.9fr_1.1fr] lg:items-end">
+            <div>
+                <span class="eco-badge bg-white/10 text-[#22C55E]">Trusted by Industrial Partners</span>
+                <h2 class="mt-4 text-4xl font-extrabold tracking-tight md:text-5xl">Built for manufacturers, logistics operators, and corporate ESG teams.</h2>
+            </div>
+            <p class="leading-8 text-white/70">Mitra dan klien lintas industri yang mendukung pengelolaan limbah, energi, dan konservasi lingkungan.</p>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2 md:grid-cols-4">
+            @foreach ($clientLogos as $logo)
+            <div class="rounded-3xl border border-white/10 bg-white p-4 shadow-sm">
+                <img class="h-28 w-full object-contain" src="{{ $logo }}" alt="Logo klien EcoSystem">
+            </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+
+<section id="kontak" class="bg-[#F8FAFC] py-24">
+    <div class="eco-container grid gap-8 lg:grid-cols-[.85fr_1.15fr]">
+        <div class="rounded-[32px] bg-[#14532D] p-8 text-white shadow-2xl shadow-emerald-950/15 md:p-10">
+            <span class="eco-badge bg-white/10 text-[#22C55E]">Contact</span>
+            <h2 class="mt-5 text-4xl font-extrabold tracking-tight">Start your green operation plan.</h2>
+            <p class="mt-4 leading-8 text-white/72">Diskusikan kebutuhan pengolahan limbah, audit operasional, daur ulang, water treatment, atau solusi keberlanjutan industri.</p>
+            <div class="mt-10 grid gap-5 text-sm text-white/78">
+                <span class="flex items-center gap-3"><i data-lucide="phone" class="h-5 w-5 text-[#22C55E]"></i> +62 812 3456 7890</span>
+                <span class="flex items-center gap-3"><i data-lucide="mail" class="h-5 w-5 text-[#22C55E]"></i> info@ecosystem.id</span>
+                <span class="flex items-center gap-3"><i data-lucide="map-pin" class="h-5 w-5 text-[#22C55E]"></i> Jakarta Industrial Green Hub</span>
+            </div>
+        </div>
+        <form class="eco-card grid gap-4 p-6 md:p-8">
+            <div class="grid gap-4 md:grid-cols-2">
+                <input class="eco-input" placeholder="Nama Lengkap">
+                <input class="eco-input" placeholder="Nama Perusahaan">
+            </div>
+            <div class="grid gap-4 md:grid-cols-2">
+                <input class="eco-input" placeholder="Email">
+                <input class="eco-input" placeholder="Nomor WhatsApp">
+            </div>
+            <select class="eco-input">
+                <option>Kebutuhan Layanan</option>
+                <option>Waste Management</option>
+                <option>Industrial Waste Processing</option>
+                <option>Water Treatment System</option>
+                <option>Green Economy Program</option>
+            </select>
+            <textarea class="eco-input min-h-40" placeholder="Ceritakan kebutuhan perusahaan Anda"></textarea>
+            <button class="eco-btn eco-btn-primary justify-center py-4">Kirim Permintaan Konsultasi</button>
+        </form>
+    </div>
+</section>
+
+@include('partials.footer')
+@endsection
