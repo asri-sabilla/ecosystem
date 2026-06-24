@@ -115,38 +115,194 @@ $clientLogos = [
     </div>
 </section>
 
-<section id="kontak" class="bg-[#F8FAFC] py-24">
-    <div class="eco-container grid gap-8 lg:grid-cols-[.85fr_1.15fr]">
-        <div class="rounded-[32px] bg-[#14532D] p-8 text-white shadow-2xl shadow-emerald-950/15 md:p-10">
-            <span class="eco-badge bg-white/10 text-[#22C55E]">Contact</span>
-            <h2 class="mt-5 text-4xl font-extrabold tracking-tight">Start your green operation plan.</h2>
-            <p class="mt-4 leading-8 text-white/72">Diskusikan kebutuhan pengolahan limbah, audit operasional, daur ulang, water treatment, atau solusi keberlanjutan industri.</p>
-            <div class="mt-10 grid gap-5 text-sm text-white/78">
-                <span class="flex items-center gap-3"><i data-lucide="phone" class="h-5 w-5 text-[#22C55E]"></i> +62 812 3456 7890</span>
-                <span class="flex items-center gap-3"><i data-lucide="mail" class="h-5 w-5 text-[#22C55E]"></i> info@ecosystem.id</span>
-                <span class="flex items-center gap-3"><i data-lucide="map-pin" class="h-5 w-5 text-[#22C55E]"></i> Jakarta Industrial Green Hub</span>
+<section id="kontak">
+
+    <!-- Banner Contact -->
+
+    <div class="relative h-[350px] overflow-hidden">
+
+        <img
+            src="https://images.unsplash.com/photo-1521791136064-7986c2920216"
+            class="absolute inset-0 h-full w-full object-cover">
+
+        <div class="absolute inset-0 bg-[#0B2F23]/75"></div>
+
+        <div class="eco-container relative flex h-full items-center justify-center text-center text-white">
+
+            <div>
+
+                <span class="eco-badge bg-white/10 text-[#22C55E]">
+                    Contact Us
+                </span>
+
+                <h2 class="mt-5 text-5xl font-extrabold">
+                    Hubungi Kami
+                </h2>
+
+                <p class="mt-4 text-white/80">
+                    EcoSystem - PT Adil Makmur Sentosa
+                </p>
+
             </div>
+
         </div>
-        <form class="eco-card grid gap-4 p-6 md:p-8">
-            <div class="grid gap-4 md:grid-cols-2">
-                <input class="eco-input" placeholder="Nama Lengkap">
-                <input class="eco-input" placeholder="Nama Perusahaan">
-            </div>
-            <div class="grid gap-4 md:grid-cols-2">
-                <input class="eco-input" placeholder="Email">
-                <input class="eco-input" placeholder="Nomor WhatsApp">
-            </div>
-            <select class="eco-input">
-                <option>Kebutuhan Layanan</option>
-                <option>Waste Management</option>
-                <option>Industrial Waste Processing</option>
-                <option>Water Treatment System</option>
-                <option>Green Economy Program</option>
-            </select>
-            <textarea class="eco-input min-h-40" placeholder="Ceritakan kebutuhan perusahaan Anda"></textarea>
-            <button class="eco-btn eco-btn-primary justify-center py-4">Kirim Permintaan Konsultasi</button>
-        </form>
+
     </div>
+
+    <!-- Contact Form -->
+
+    <div class="bg-white py-24">
+
+        <div class="eco-container">
+
+            <div class="grid gap-12 lg:grid-cols-2">
+
+                <!-- Form -->
+
+                <div>
+
+                    <h3 class="mb-8 text-3xl font-extrabold text-[#14532D]">
+                        Kirim Pesan
+                    </h3>
+
+                    <form class="space-y-5">
+
+                        <input
+                            type="text"
+                            placeholder="Nama Lengkap"
+                            class="eco-input">
+
+                        <input
+                            type="email"
+                            placeholder="Email"
+                            class="eco-input">
+
+                        <input
+                            type="text"
+                            placeholder="Perusahaan"
+                            class="eco-input">
+
+                        <textarea
+                            rows="6"
+                            placeholder="Tulis pesan Anda..."
+                            class="eco-input"></textarea>
+
+                        <button
+                            class="eco-btn eco-btn-primary px-8 py-4">
+
+                            Kirim Pesan
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <!-- Contact Info -->
+
+                <div>
+
+                    <span class="eco-badge">
+                        Contact Information
+                    </span>
+
+                    <h3 class="mt-4 text-4xl font-extrabold text-[#14532D]">
+                        Get In Touch
+                    </h3>
+
+                    <p class="mt-5 leading-8 text-slate-600">
+
+                        Tim EcoSystem siap membantu kebutuhan pengelolaan limbah,
+                        pengolahan air, energi alternatif, serta program CSR dan
+                        sustainability perusahaan Anda.
+
+                    </p>
+
+                    <div class="mt-10 grid gap-6">
+
+                        <div class="flex items-start gap-4">
+
+                            <div class="rounded-2xl bg-[#DCFCE7] p-3">
+                                <i data-lucide="phone" class="h-5 w-5 text-[#166534]"></i>
+                            </div>
+
+                            <div>
+
+                                <h4 class="font-bold text-[#14532D]">
+                                    Telepon
+                                </h4>
+
+                                <p class="text-slate-600">
+                                    +62 812 3456 7890
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="flex items-start gap-4">
+
+                            <div class="rounded-2xl bg-[#DCFCE7] p-3">
+                                <i data-lucide="mail" class="h-5 w-5 text-[#166534]"></i>
+                            </div>
+
+                            <div>
+
+                                <h4 class="font-bold text-[#14532D]">
+                                    Email
+                                </h4>
+
+                                <p class="text-slate-600">
+                                    info@ecosystem.id
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="flex items-start gap-4">
+
+                            <div class="rounded-2xl bg-[#DCFCE7] p-3">
+                                <i data-lucide="map-pin" class="h-5 w-5 text-[#166534]"></i>
+                            </div>
+
+                            <div>
+
+                                <h4 class="font-bold text-[#14532D]">
+                                    Alamat
+                                </h4>
+
+                                <p class="text-slate-600">
+                                    Jakarta Industrial Green Hub,
+                                    Indonesia
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Maps -->
+
+    <div class="h-[450px]">
+
+        <iframe
+            src="https://maps.google.com/maps?q=Jakarta&t=&z=10&ie=UTF8&iwloc=&output=embed"
+            class="h-full w-full border-0"
+            loading="lazy">
+        </iframe>
+
+    </div>
+
 </section>
 
 @include('partials.footer')

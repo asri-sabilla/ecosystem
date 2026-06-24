@@ -8,7 +8,8 @@
                 <span class="text-xl font-extrabold">EcoSystem</span>
             </div>
             <p class="max-w-sm text-sm leading-7 text-white/68">
-                PT Adil Makmur Sentosa menyediakan pengelolaan limbah, pemrosesan industri, recycling technology, water treatment, dan solusi ekonomi hijau.
+                Kantor Pusat :</br> Ruko Permata Boulevard Blok AF, Jl. Raya Pos Pengumben No. 1, Srengseng, Kembangan, Jakarta Barat 11630
+                Kantor Cabang : </br> Desa Tubanan RT 04 RW 05 Kec. Kembang Kab. Jepara, Jawa Tengah 59458SS
             </p>
         </div>
         <div>
@@ -32,9 +33,9 @@
         <div>
             <h4 class="mb-4 text-sm font-extrabold uppercase tracking-wide text-white">Kontak</h4>
             <div class="grid gap-3 text-sm text-white/68">
-                <span class="flex items-center gap-2"><i data-lucide="phone" class="h-4 w-4"></i> +62 812 3456 7890</span>
+                <span class="flex items-center gap-2"><i data-lucide="phone" class="h-4 w-4"></i> +6281346326043</span>
                 <span class="flex items-center gap-2"><i data-lucide="mail" class="h-4 w-4"></i> info@ecosystem.id</span>
-                <span class="flex items-center gap-2"><i data-lucide="map-pin" class="h-4 w-4"></i> Jakarta, Indonesia</span>
+                <span class="flex items-center gap-2"><i data-lucide="map-pin" class="h-4 w-4"></i> Jakarta Barat, Indonesia</span>
             </div>
         </div>
     </div>
