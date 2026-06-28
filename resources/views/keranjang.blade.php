@@ -7,15 +7,15 @@
 
 <main class="eco-ice min-h-screen pb-28">
     <div class="eco-container py-10">
-        <h1 class="text-3xl font-extrabold text-[#0B2F23]">Keranjang Belanja</h1>
+        <h1 class="text-3xl font-extrabold text-[#123F2C]">Keranjang Belanja</h1>
         @if(session('success'))
-        <div class="mt-5 rounded-2xl bg-[#DDFBF0] p-4 text-sm font-bold text-[#0B2F23]">{{ session('success') }}</div>
+        <div class="mt-5 rounded-2xl bg-[#ECF7D4] p-4 text-sm font-bold text-[#123F2C]">{{ session('success') }}</div>
         @endif
 
         @if($items->isEmpty())
         <div class="eco-card mt-6 p-10 text-center">
-            <i data-lucide="shopping-cart" class="mx-auto mb-4 h-12 w-12 text-[#10B981]"></i>
-            <h2 class="text-2xl font-extrabold text-[#0B2F23]">Keranjang masih kosong</h2>
+            <i data-lucide="shopping-cart" class="mx-auto mb-4 h-12 w-12 text-[#B8F10F]"></i>
+            <h2 class="text-2xl font-extrabold text-[#123F2C]">Keranjang masih kosong</h2>
             <p class="mt-2 text-slate-500">Pilih produk hijau dari marketplace EcoSystem.</p>
             <a href="{{ route('shop.index') }}" class="eco-btn eco-btn-primary mt-6">Mulai Belanja</a>
         </div>
@@ -30,7 +30,7 @@
                 <div class="flex items-center gap-4">
                     <img class="h-20 w-20 rounded-2xl object-cover" src="{{ $product->image_url }}" alt="{{ $product->name }}">
                     <div>
-                        <h2 class="font-extrabold text-[#0B2F23]">{{ $product->name }}</h2>
+                        <h2 class="font-extrabold text-[#123F2C]">{{ $product->name }}</h2>
                         <p class="text-sm text-slate-500">PT Adil Makmur Sentosa Official Store</p>
                     </div>
                 </div>
@@ -42,7 +42,7 @@
                     <span class="px-3 font-extrabold">{{ $item['quantity'] }}</span>
                     <button name="quantity" value="{{ $item['quantity'] + 1 }}" class="px-4 py-3"><i data-lucide="plus" class="h-4 w-4"></i></button>
                 </form>
-                <strong class="text-lg text-[#10B981]">Rp {{ number_format($item['subtotal'], 0, ',', '.') }}</strong>
+                <strong class="text-lg text-[#B8F10F]">Rp {{ number_format($item['subtotal'], 0, ',', '.') }}</strong>
                 <form method="POST" action="{{ route('cart.remove', $product) }}">
                     @csrf
                     @method('DELETE')
@@ -61,9 +61,9 @@
     @if($items->isNotEmpty())
     <div class="fixed inset-x-0 bottom-0 z-40 border-t border-emerald-950/10 bg-white/95 backdrop-blur">
         <div class="eco-container flex flex-col gap-4 py-4 md:flex-row md:items-center md:justify-between">
-            <div class="rounded-2xl bg-[#DDFBF0] px-5 py-3 text-sm font-bold text-[#0B2F23]"><i data-lucide="leaf" class="mr-2 inline h-4 w-4"></i> Eco-Impact: hemat estimasi {{ $carbonSaving }} kg CO2e.</div>
+            <div class="rounded-2xl bg-[#ECF7D4] px-5 py-3 text-sm font-bold text-[#123F2C]"><i data-lucide="leaf" class="mr-2 inline h-4 w-4"></i> Eco-Impact: hemat estimasi {{ $carbonSaving }} kg CO2e.</div>
             <div class="flex items-center justify-between gap-6">
-                <div><span class="block text-xs text-slate-500">Total</span><strong class="text-2xl text-[#0B2F23]">Rp {{ number_format($total, 0, ',', '.') }}</strong></div>
+                <div><span class="block text-xs text-slate-500">Total</span><strong class="text-2xl text-[#123F2C]">Rp {{ number_format($total, 0, ',', '.') }}</strong></div>
                 <a href="{{ route('checkout.show') }}" class="eco-btn eco-btn-primary">Checkout</a>
             </div>
         </div>
