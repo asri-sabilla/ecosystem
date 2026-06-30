@@ -1,59 +1,223 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🌱 EcoSystem - Enterprise Resource Planning (ERP) for Waste Management
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+> Implementasi Sistem Enterprise Resource Planning (ERP) pada Pengelolaan dan Pengolahan Sampah Berbasis Data-Driven di PT Adil Makmur Sentosa.
 
-## About Laravel
+![Laravel](https://img.shields.io/badge/Laravel-12-red)
+![PHP](https://img.shields.io/badge/PHP-8.3-blue)
+![MySQL](https://img.shields.io/badge/MySQL-Database-orange)
+![License](https://img.shields.io/badge/License-Educational-green)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 📖 About
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+EcoSystem merupakan aplikasi berbasis web yang dikembangkan sebagai implementasi **Enterprise Resource Planning (ERP)** untuk mendukung proses bisnis pengelolaan sampah di **PT Adil Makmur Sentosa**.
 
-## Learning Laravel
+Sistem ini dirancang untuk mengintegrasikan seluruh proses bisnis perusahaan mulai dari proses pengumpulan sampah, pemilahan, pengolahan, inventori, penjualan hingga pelaporan sehingga seluruh data tersimpan dalam satu database terpusat.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+Project ini dikembangkan sebagai **Ujian Akhir Semester Mata Kuliah Sistem Business Enterprise**.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-## Laravel Sponsors
+# 🎯 Objectives
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+- Mengintegrasikan seluruh proses bisnis perusahaan.
+- Mengurangi pencatatan manual.
+- Menyediakan database terpusat.
+- Mendukung Data-Driven Decision Making.
+- Mempermudah monitoring operasional perusahaan.
 
-### Premium Partners
+---
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+# 🚀 Features
+<img width="632" height="273" alt="image" src="https://github.com/user-attachments/assets/177888f7-e857-4103-aba3-6784ca76e7cc" />
 
-## Contributing
+### 👤 Authentication
+- Login
+- Register
+- Role User
+- Role Admin
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### ♻️ Waste Management
+- Data Pengumpulan Sampah
+- Data Pemilahan Sampah
+- Monitoring Waste
 
-## Code of Conduct
+### 📦 Product Management
+- Manajemen Produk
+- Inventory Produk
+- Stock Monitoring
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 🛒 Sales
+- Keranjang
+- Checkout
+- Invoice
+- Order Management
 
-## Security Vulnerabilities
+### 📊 Dashboard
+- Dashboard Admin
+- Dashboard User
+- Laporan
+- Analytic Dashboard
+- Reporting
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 👨‍💼 Employee
+- Manajemen Data Karyawan
 
-## License
+---
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+# 🏗 ERP Modules
+
+Sistem mengimplementasikan beberapa modul ERP, antara lain:
+- Waste Collection Module
+- Waste Sorting Module
+- Production Module
+- Inventory Module
+- Sales Module
+- Reporting & Analytics Module
+
+---
+
+# 🏛 Business Process
+Implementasi sistem mendukung proses bisnis berikut:
+
+```
+Pengumpulan Sampah
+        │
+        ▼
+Pemilahan Sampah
+        │
+        ▼
+Pengolahan
+        │
+        ▼
+Inventory
+        │
+        ▼
+Penjualan
+        │
+        ▼
+Reporting & Dashboard
+```
+
+---
+
+# 🛠 Tech Stack
+
+### Backend
+- Laravel 12
+- PHP 8.3
+
+### Frontend
+- Blade
+- Tailwind CSS
+- JavaScript
+
+### Database
+- MySQL
+
+### Tools
+- Git
+- GitHub
+- Composer
+- NPM
+- XAMPP
+
+---
+
+# 📂 Project Structure
+```
+app/
+database/
+resources/
+routes/
+storage/
+public/
+```
+
+---
+
+# ⚙️ Installation
+
+Clone repository
+```bash
+git clone https://github.com/asri-sabilla/ecosystem.git
+```
+
+Masuk ke project
+```bash
+cd ecosystem
+```
+
+Install dependency
+```bash
+composer install
+npm install
+```
+
+Copy file environment
+```bash
+cp .env.example .env
+```
+
+Generate key
+```bash
+php artisan key:generate
+```
+
+Atur database pada file `.env`
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=ecosystem
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Jalankan server
+```bash
+php artisan serve
+```
+
+---
+
+# 📷 System Modules
+- Login
+- Register
+- Dashboard Admin
+- Dashboard User
+- Waste Management
+- Product Management
+- Cart
+- Checkout
+- Invoice
+- Reports
+- Analytics
+
+---
+
+# 👥 Development Team
+| Name | Role |
+|-------|------|
+| **Asri Sabilla Putri** | Project Leader • Backend Developer • System Integration |
+| **Latifah Fauzia** | Frontend Developer |
+| **Putri Humairah** | Database Designer |
+
+---
+
+# 📚 Academic Project
+
+**Course**
+Sistem Business Enterprise
+
+**University**
+Universitas Ary Ginanjar
+
+**Year**
+2026
+
+---
+
+# 📄 License
+© 2026 EcoSystem Team
