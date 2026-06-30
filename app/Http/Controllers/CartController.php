@@ -16,9 +16,13 @@ class CartController extends Controller
 
     public function add(Request $request, Product $product): RedirectResponse
     {
+        if ($product->stock < 1) {
+            return back()->with('error', "{$product->name} sedang habis.");
+        }
+
         $quantity = max(1, (int) $request->input('quantity', 1));
         $cart = session('cart', []);
-        $cart[$product->id] = ($cart[$product->id] ?? 0) + $quantity;
+        $cart[$product->id] = min($product->stock, ($cart[$product->id] ?? 0) + $quantity);
 
         session(['cart' => $cart]);
 
@@ -33,7 +37,13 @@ class CartController extends Controller
         if ($quantity === 0) {
             unset($cart[$product->id]);
         } else {
-            $cart[$product->id] = $quantity;
+            $quantity = min($quantity, $product->stock);
+
+            if ($quantity < 1) {
+                unset($cart[$product->id]);
+            } else {
+                $cart[$product->id] = $quantity;
+            }
         }
 
         session(['cart' => $cart]);
@@ -62,7 +72,7 @@ class CartController extends Controller
                 'quantity' => $quantity,
                 'subtotal' => $product->price * $quantity,
             ];
-        });
+        })->filter(fn (array $item) => $item['quantity'] > 0)->values();
 
         $subtotal = $items->sum('subtotal');
         $discount = $subtotal >= 100000 ? 20000 : 0;

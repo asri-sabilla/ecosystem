@@ -1,401 +1,45 @@
 <!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Waste Management | EcoSystem</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms"></script><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Material+Symbols+Outlined" rel="stylesheet"><style>html{font-size:14px}body{font-family:Inter,sans-serif}.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400}</style></head>
+<body class="bg-slate-50 text-slate-900"><div class="flex min-h-screen">
+<aside class="hidden w-64 shrink-0 border-r bg-white md:flex md:flex-col"><div class="flex items-center gap-3 px-6 py-7"><span class="material-symbols-outlined rounded-xl bg-emerald-950 p-2 text-white">recycling</span><div><h1 class="text-xl font-bold text-emerald-950">EcoSystem</h1><p class="text-[10px] uppercase tracking-widest text-slate-500">Admin Panel</p></div></div><nav class="space-y-1 px-3">
+@foreach ([['admin.dashboard','dashboard','Dashboard'],['admin.produk','inventory_2','Products'],['admin.order','shopping_cart','Orders'],['admin.karyawan','badge','Karyawan'],['admin.waste','recycling','Waste Management'],['admin.analytics','analytics','Analytics'],['admin.report','description','Reports']] as $item)<a href="{{ route($item[0]) }}" class="flex items-center gap-3 rounded-xl px-4 py-3 {{ $item[0] === 'admin.waste' ? 'bg-emerald-100 font-semibold text-emerald-950' : 'text-slate-600 hover:bg-slate-100' }}"><span class="material-symbols-outlined">{{ $item[1] }}</span>{{ $item[2] }}</a>@endforeach
+</nav></aside>
+<main class="min-w-0 flex-1"><header class="border-b bg-white px-6 py-4"><div class="mx-auto flex max-w-7xl items-center justify-between"><div><p class="text-sm text-slate-500">Operasional</p><h2 class="font-semibold text-emerald-950">Waste Management</h2></div><a href="{{ route('admin.karyawan') }}" class="rounded-xl border border-emerald-900 px-4 py-2 text-sm font-semibold text-emerald-900">Kelola Karyawan</a></div></header>
+<div class="mx-auto max-w-7xl space-y-6 p-6"><div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between"><div><h1 class="text-3xl font-bold text-emerald-950">Pengumpulan & Pemilahan Sampah</h1><p class="mt-1 text-slate-600">Semua angka di halaman ini dihitung langsung dari tabel pengumpulan_sampah dan pemilahan.</p><p class="mt-2 text-sm font-semibold text-emerald-800">Data aktif: {{ $dateFilterLabel }}</p></div><form action="{{ route('admin.waste') }}" method="GET" class="flex gap-2 rounded-2xl border bg-white p-2 shadow-sm"><input type="date" name="date" value="{{ $selectedDate }}" class="rounded-xl border-slate-200 text-sm"><button class="rounded-xl bg-emerald-950 px-4 py-2 text-sm font-semibold text-white">Tampilkan</button>@if($selectedDate)<a href="{{ route('admin.waste') }}" class="rounded-xl border px-4 py-2 text-sm font-semibold text-slate-600">Reset</a>@endif</form></div>
+@if(session('success'))<div class="rounded-xl bg-emerald-100 p-4 text-emerald-900">{{ session('success') }}</div>@endif @if($errors->any())<div class="rounded-xl bg-red-100 p-4 text-red-800">{{ $errors->first() }}</div>@endif
+<div class="grid gap-4 md:grid-cols-4"><div class="rounded-2xl border bg-white p-5"><p class="text-sm text-slate-500">Total Terkumpul</p><p class="mt-2 text-2xl font-bold text-emerald-950">{{ number_format($totalTerkumpul,2,',','.') }} kg</p></div><div class="rounded-2xl border bg-white p-5"><p class="text-sm text-slate-500">Total Terpilah</p><p class="mt-2 text-2xl font-bold text-emerald-950">{{ number_format($totalTerpilah,2,',','.') }} kg</p></div><div class="rounded-2xl border bg-white p-5"><p class="text-sm text-slate-500">Sisa Belum Dipilah</p><p class="mt-2 text-2xl font-bold text-amber-700">{{ number_format(max(0,$totalTerkumpul-$totalTerpilah),2,',','.') }} kg</p></div><div class="rounded-2xl border bg-white p-5"><p class="text-sm text-slate-500">Aktivitas Pengumpulan</p><p class="mt-2 text-2xl font-bold text-emerald-950">{{ $pengumpulan->count() }}</p></div></div>
 
-<html class="light" lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>EcoSystem - Waste Management Monitoring</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-        tailwind.config = {
-          darkMode: "class",
-          theme: {
-            extend: {
-              "colors": {
-                      "surface-container-lowest": "#ffffff",
-                      "secondary-fixed-dim": "#b3cdb7",
-                      "secondary-container": "#cce6d0",
-                      "on-primary": "#ffffff",
-                      "inverse-primary": "#a5d0b9",
-                      "tertiary-container": "#393c3d",
-                      "surface-container-highest": "#e2e2e2",
-                      "primary-container": "#1b4332",
-                      "surface-container-high": "#e8e8e8",
-                      "on-secondary-fixed-variant": "#354c3b",
-                      "on-error-container": "#93000a",
-                      "surface-tint": "#3f6653",
-                      "secondary-fixed": "#cee9d3",
-                      "on-secondary-container": "#506856",
-                      "on-secondary-fixed": "#092012",
-                      "inverse-on-surface": "#f0f1f1",
-                      "primary-fixed-dim": "#a5d0b9",
-                      "surface-container-low": "#f3f3f4",
-                      "on-surface": "#1a1c1c",
-                      "primary": "#012d1d",
-                      "on-tertiary-fixed": "#191c1d",
-                      "tertiary-fixed": "#e1e3e4",
-                      "on-primary-fixed": "#002114",
-                      "on-background": "#1a1c1c",
-                      "secondary": "#4c6452",
-                      "on-surface-variant": "#414844",
-                      "tertiary-fixed-dim": "#c5c7c8",
-                      "outline": "#717973",
-                      "surface-container": "#eeeeee",
-                      "on-primary-fixed-variant": "#274e3d",
-                      "inverse-surface": "#2f3131",
-                      "tertiary": "#242628",
-                      "surface-variant": "#e2e2e2",
-                      "surface": "#f9f9f9",
-                      "outline-variant": "#c1c8c2",
-                      "surface-bright": "#f9f9f9",
-                      "surface-dim": "#dadada",
-                      "primary-fixed": "#c1ecd4",
-                      "on-tertiary-container": "#a5a6a7",
-                      "background": "#f9f9f9",
-                      "on-tertiary": "#ffffff",
-                      "error": "#ba1a1a",
-                      "on-primary-container": "#86af99",
-                      "on-error": "#ffffff",
-                      "on-tertiary-fixed-variant": "#454748",
-                      "on-secondary": "#ffffff",
-                      "error-container": "#ffdad6"
-              },
-              "borderRadius": {
-                      "DEFAULT": "0.25rem",
-                      "lg": "0.5rem",
-                      "xl": "0.75rem",
-                      "full": "9999px"
-              },
-              "spacing": {
-                      "xs": "8px",
-                      "base": "4px",
-                      "md": "16px",
-                      "xl": "32px",
-                      "sm": "12px",
-                      "lg": "24px",
-                      "gutter": "16px",
-                      "container-padding": "24px"
-              },
-              "fontFamily": {
-                      "label-sm": ["Inter"],
-                      "headline-md": ["Inter"],
-                      "headline-lg-mobile": ["Inter"],
-                      "display-lg": ["Inter"],
-                      "body-md": ["Inter"],
-                      "body-lg": ["Inter"],
-                      "headline-lg": ["Inter"],
-                      "label-md": ["Inter"]
-              },
-              "fontSize": {
-                      "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "600"}],
-                      "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
-                      "headline-lg-mobile": ["28px", {"lineHeight": "1.3", "fontWeight": "600"}],
-                      "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
-                      "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
-                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
-                      "headline-lg": ["32px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
-                      "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "500"}]
-              }
-            },
-          },
-        }
-    </script>
-<style>
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-        }
-        .shadow-eco {
-            shadow: 0px 4px 20px rgba(27, 67, 50, 0.06);
-        }
-        .progress-gradient {
-            background: linear-gradient(90deg, #d8f3dc 0%, #1b4332 100%);
-        }
-    </style>
-</head>
-<body class="bg-background font-body-md text-on-background min-h-screen flex">
-<!-- SideNavBar Component -->
-<aside class="docked h-screen left-0 w-64 hidden md:flex flex-col bg-surface shadow-[0px_4px_20px_rgba(27,67,50,0.06)] border-r border-outline-variant/30 sticky top-0 shrink-0">
-<div class="flex flex-col h-full py-6">
-<div class="px-6 mb-10 flex items-center gap-3">
-<div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center text-on-primary">
-<span class="material-symbols-outlined">recycling</span>
+<div class="grid gap-6 xl:grid-cols-3">
+<section class="rounded-2xl border bg-white p-6 shadow-sm xl:col-span-2">
+<div class="mb-5 flex items-center justify-between"><div><h2 class="text-lg font-semibold text-emerald-950">Grafik Hasil Pemilahan</h2><p class="text-sm text-slate-500">Melihat total Organik, Anorganik, dan Lainnya dari hasil pemilahan.</p></div><span class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-800">{{ number_format($sortingEfficiency,1,',','.') }}% terpilah</span></div>
+@php($maxWasteType = max(1, (float) $wasteTypeSummary->max('weight')))
+<div class="grid gap-4 md:grid-cols-3">
+@forelse($wasteTypeSummary as $item)
+@php($height = max(8, ((float) $item->weight / $maxWasteType) * 100))
+<div class="rounded-2xl bg-slate-50 p-4"><div class="flex h-40 items-end justify-center rounded-xl border-b border-slate-200"><div class="w-16 rounded-t-xl {{ $item->type === 'Organik' ? 'bg-emerald-700' : ($item->type === 'Anorganik' ? 'bg-lime-500' : 'bg-slate-400') }}" style="height: {{ $height }}%"></div></div><div class="mt-3 flex items-center justify-between"><span class="font-semibold text-slate-700">{{ $item->type }}</span><strong class="text-emerald-950">{{ number_format($item->weight,2,',','.') }} kg</strong></div></div>
+@empty
+<div class="rounded-2xl bg-slate-50 p-6 text-center text-sm text-slate-500 md:col-span-3">Grafik muncul setelah hasil pemilahan dicatat.</div>
+@endforelse
 </div>
-<div>
-<h1 class="font-headline-md text-headline-md font-bold text-primary">EcoSystem</h1>
-<p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Industrial Waste Solutions</p>
+</section>
+<section class="rounded-2xl border bg-white p-6 shadow-sm">
+<h2 class="text-lg font-semibold text-emerald-950">Output Produk Turunan</h2><p class="mb-4 text-sm text-slate-500">Organik menjadi padat/cair, anorganik menjadi kerajinan.</p>
+<div class="space-y-4">@forelse($processingOutputs as $output)<div><div class="mb-1 flex justify-between text-sm"><span class="font-medium">{{ $output->label }}</span><span>{{ number_format($output->weight,2,',','.') }} kg</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-full rounded-full bg-emerald-800" style="width: {{ $totalTerpilah > 0 ? min(100,($output->weight/$totalTerpilah)*100) : 0 }}%"></div></div><p class="mt-1 text-xs text-slate-500">{{ $output->note }}</p></div>@empty<p class="text-sm text-slate-500">Belum ada output produk.</p>@endforelse</div>
+</section>
 </div>
-</div>
-<nav class="flex-1 space-y-1">
-<a class="text-on-surface-variant flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 hover:text-primary" href="#">
-<span class="material-symbols-outlined mr-3">dashboard</span>
-<span class="font-label-md text-label-md">Dashboard</span>
-</a>
-<a class="text-on-surface-variant flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 hover:text-primary" href="#">
-<span class="material-symbols-outlined mr-3">inventory_2</span>
-<span class="font-label-md text-label-md">Products</span>
-</a>
-<a class="text-on-surface-variant flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 hover:text-primary" href="#">
-<span class="material-symbols-outlined mr-3">shopping_cart</span>
-<span class="font-label-md text-label-md">Orders</span>
-</a>
-<!-- Active Tab: Waste Management -->
-<a class="text-primary font-bold bg-secondary-container/30 border-r-4 border-primary flex items-center px-6 py-3 transition-colors" href="#">
-<span class="material-symbols-outlined mr-3">recycling</span>
-<span class="font-label-md text-label-md">Waste Management</span>
-</a>
-<a class="text-on-surface-variant flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 hover:text-primary" href="#">
-<span class="material-symbols-outlined mr-3">analytics</span>
-<span class="font-label-md text-label-md">Analytics</span>
-</a>
-<a class="text-on-surface-variant flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 hover:text-primary" href="#">
-<span class="material-symbols-outlined mr-3">description</span>
-<span class="font-label-md text-label-md">Reports</span>
-</a>
-<a class="text-on-surface-variant flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 hover:text-primary" href="#">
-<span class="material-symbols-outlined mr-3">settings</span>
-<span class="font-label-md text-label-md">Settings</span>
-</a>
-</nav>
-<div class="px-6 mt-auto">
-<a class="text-on-surface-variant flex items-center py-3 hover:text-error transition-colors" href="#">
-<span class="material-symbols-outlined mr-3">logout</span>
-<span class="font-label-md text-label-md">Logout</span>
-</a>
-</div>
-</div>
-</aside>
-<div class="flex-1 flex flex-col min-w-0">
-<!-- TopNavBar Component -->
-<header class="docked full-width top-0 sticky z-40 bg-surface shadow-[0px_4px_20px_rgba(27,67,50,0.06)]">
-<div class="flex justify-between items-center px-container-padding py-md w-full">
-<div class="flex items-center flex-1 max-w-xl">
-<div class="relative w-full">
-<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
-<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant/30 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all text-body-md" placeholder="Search industrial batches or metrics..." type="text"/>
-</div>
-</div>
-<div class="flex items-center gap-6">
-<div class="flex items-center gap-4 text-on-surface-variant">
-<button class="p-2 hover:bg-surface-container-high rounded-full transition-colors relative">
-<span class="material-symbols-outlined">notifications</span>
-<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
-</button>
-<button class="p-2 hover:bg-surface-container-high rounded-full transition-colors">
-<span class="material-symbols-outlined">calendar_today</span>
-</button>
-</div>
-<div class="h-8 w-[1px] bg-outline-variant/50"></div>
-<div class="flex items-center gap-4">
-<button class="px-4 py-2 border border-outline-variant text-primary font-label-md text-label-md rounded-xl hover:bg-surface-container-high transition-all">Admin Panel</button>
-<button class="px-4 py-2 bg-primary text-on-primary font-label-md text-label-md rounded-xl shadow-lg shadow-primary/10 hover:opacity-90 transition-all">Create Report</button>
-<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
-<img class="w-full h-full object-cover" data-alt="A professional headshot of a middle-aged male operations manager with a confident and focused expression. He is wearing a clean industrial uniform in a modern, brightly lit office environment that suggests a leadership role in environmental engineering. The lighting is crisp and natural, highlighting a minimalist and tech-forward background consistent with an eco-industrial aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuApPOFtqFmB6aB8yeBVKBGKqOe7sZibpHboUbLNCDh-t-fYL4OoyZOYp0KBUvxV2qlwD3gTj3p-duHCdy1WyVNdjAQwODTSoDMf9COzsBqNMOXJNB3a9EDjdYSFot3Oj7ts05-KRsPJd_rIrzQIiuHPKHwH1tW858ec4Yy9DqsBBnHakC7sz4WI84WuCmpVbilU699zH8_-hnCabOmQ1yzY9tvWZauliISatDo-SsAcV03bRmh3bLCBWkcRKtO3dXpV8dA6ez1oezE"/>
-</div>
-</div>
-</div>
-</div>
-</header>
-<!-- Main Content Area -->
-<main class="p-lg space-y-lg max-w-[1600px] mx-auto w-full">
-<!-- Header Summary -->
-<div class="flex flex-col md:flex-row md:items-end justify-between gap-md">
-<div>
-<h2 class="font-headline-lg text-headline-lg text-primary">Monitoring Pengelolaan Sampah</h2>
-<p class="text-on-surface-variant">Real-time oversight of industrial waste processing and reclamation cycles.</p>
-</div>
-<div class="flex gap-md">
-<div class="bg-surface p-md rounded-xl shadow-[0px_4px_20px_rgba(27,67,50,0.06)] border border-outline-variant/20 flex flex-col min-w-[180px]">
-<span class="text-label-sm text-on-surface-variant uppercase tracking-wider">Total Weight In</span>
-<span class="text-headline-md text-primary mt-1">1,248.5 <span class="text-body-md font-normal text-on-surface-variant">Tons</span></span>
-</div>
-<div class="bg-surface p-md rounded-xl shadow-[0px_4px_20px_rgba(27,67,50,0.06)] border border-outline-variant/20 flex flex-col min-w-[180px]">
-<span class="text-label-sm text-on-surface-variant uppercase tracking-wider">Output Yield</span>
-<span class="text-headline-md text-primary mt-1">84.2 <span class="text-body-md font-normal text-on-surface-variant">%</span></span>
-</div>
-</div>
-</div>
-<!-- Bento Grid Metrics -->
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
-<!-- Distribution Pie Chart -->
-<div class="lg:col-span-4 bg-surface p-xl rounded-xl shadow-[0px_4px_20px_rgba(27,67,50,0.06)] border border-outline-variant/20 flex flex-col">
-<h3 class="font-headline-md text-primary mb-xl">Distribusi Jenis Sampah</h3>
-<div class="relative flex-1 flex items-center justify-center min-h-[240px]">
-<!-- Visual representation of a donut chart -->
-<div class="relative w-48 h-48 rounded-full border-[24px] border-secondary-container flex items-center justify-center">
-<div class="absolute inset-[-24px] rounded-full border-[24px] border-primary" style="clip-path: polygon(50% 50%, 50% 0, 100% 0, 100% 100%, 0 100%, 0 65%);"></div>
-<div class="text-center">
-<span class="block text-headline-md text-primary">65%</span>
-<span class="text-label-sm text-on-surface-variant">Organik</span>
-</div>
-</div>
-</div>
-<div class="mt-xl space-y-md">
-<div class="flex items-center justify-between">
-<div class="flex items-center gap-3">
-<div class="w-3 h-3 rounded-full bg-primary"></div>
-<span class="text-body-md text-on-surface">Organik</span>
-</div>
-<span class="font-bold text-primary">811.5 T</span>
-</div>
-<div class="flex items-center justify-between">
-<div class="flex items-center gap-3">
-<div class="w-3 h-3 rounded-full bg-secondary-container"></div>
-<span class="text-body-md text-on-surface">Anorganik</span>
-</div>
-<span class="font-bold text-primary">437.0 T</span>
-</div>
-</div>
-</div>
-<!-- Conversion Summary -->
-<div class="lg:col-span-8 bg-surface p-xl rounded-xl shadow-[0px_4px_20px_rgba(27,67,50,0.06)] border border-outline-variant/20">
-<div class="flex justify-between items-start mb-xl">
-<h3 class="font-headline-md text-primary">Konversi Limbah Menjadi Produk</h3>
-<div class="flex items-center gap-2 bg-surface-container-low px-3 py-1 rounded-full">
-<span class="material-symbols-outlined text-sm text-primary">trending_up</span>
-<span class="text-label-sm text-primary">Efficiency +4.2%</span>
-</div>
-</div>
-<div class="space-y-xl">
-<div>
-<div class="flex justify-between mb-sm items-end">
-<div>
-<span class="text-label-md text-on-surface-variant font-bold">RAW INPUT</span>
-<p class="text-headline-md text-on-surface mt-1">1,248.50 <span class="text-body-md text-on-surface-variant font-normal">Tons processed</span></p>
-</div>
-<div class="text-right">
-<span class="text-label-md text-on-surface-variant font-bold">RECLAIMED YIELD</span>
-<p class="text-headline-md text-primary mt-1">1,051.24 <span class="text-body-md text-on-surface-variant font-normal">Tons yield</span></p>
-</div>
-</div>
-<div class="h-6 w-full bg-surface-container-low rounded-full overflow-hidden relative border border-outline-variant/10">
-<div class="h-full w-[84%] progress-gradient rounded-full"></div>
-<div class="absolute top-1/2 left-4 -translate-y-1/2 text-[10px] font-bold text-on-primary">PROCESSED (84%)</div>
-</div>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
-<div class="p-lg bg-surface-container-low rounded-xl border border-outline-variant/20">
-<span class="material-symbols-outlined text-primary mb-2">eco</span>
-<h4 class="text-label-sm font-bold text-on-surface-variant uppercase">Bio-Fuel Output</h4>
-<p class="text-headline-md text-primary mt-1">452 T</p>
-</div>
-<div class="p-lg bg-surface-container-low rounded-xl border border-outline-variant/20">
-<span class="material-symbols-outlined text-primary mb-2">layers</span>
-<h4 class="text-label-sm font-bold text-on-surface-variant uppercase">Compost Yield</h4>
-<p class="text-headline-md text-primary mt-1">320 T</p>
-</div>
-<div class="p-lg bg-surface-container-low rounded-xl border border-outline-variant/20">
-<span class="material-symbols-outlined text-primary mb-2">rebase_edit</span>
-<h4 class="text-label-sm font-bold text-on-surface-variant uppercase">Recycled Plastic</h4>
-<p class="text-headline-md text-primary mt-1">279 T</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-<!-- Processing Table -->
-<div class="bg-surface rounded-xl shadow-[0px_4px_20px_rgba(27,67,50,0.06)] border border-outline-variant/20 overflow-hidden">
-<div class="p-xl border-b border-outline-variant/20 flex justify-between items-center">
-<h3 class="font-headline-md text-primary">Batch Pengolahan Berjalan</h3>
-<button class="flex items-center gap-2 text-primary font-label-md hover:underline transition-all">
-                        View Full History <span class="material-symbols-outlined text-sm">arrow_forward</span>
-</button>
-</div>
-<div class="overflow-x-auto">
-<table class="w-full text-left border-collapse">
-<thead>
-<tr class="bg-surface-container-low text-on-surface-variant">
-<th class="px-xl py-4 font-label-md text-label-md uppercase tracking-wider">Batch ID</th>
-<th class="px-xl py-4 font-label-md text-label-md uppercase tracking-wider">Processing Line</th>
-<th class="px-xl py-4 font-label-md text-label-md uppercase tracking-wider">Progress</th>
-<th class="px-xl py-4 font-label-md text-label-md uppercase tracking-wider">Status</th>
-<th class="px-xl py-4 font-label-md text-label-md uppercase tracking-wider">Est. Completion</th>
-</tr>
-</thead>
-<tbody class="divide-y divide-outline-variant/10">
-<tr class="hover:bg-surface-container-lowest transition-colors">
-<td class="px-xl py-6 font-bold text-primary">#BCH-8829-X</td>
-<td class="px-xl py-6">
-<div class="flex items-center gap-3">
-<div class="w-8 h-8 rounded bg-secondary-container flex items-center justify-center text-primary">
-<span class="material-symbols-outlined text-sm">precision_manufacturing</span>
-</div>
-<span class="text-on-surface font-medium">Line Alpha (Organic)</span>
-</div>
-</td>
-<td class="px-xl py-6 min-w-[200px]">
-<div class="flex items-center gap-4">
-<div class="flex-1 h-2 bg-surface-container-low rounded-full overflow-hidden">
-<div class="h-full w-[72%] bg-primary rounded-full"></div>
-</div>
-<span class="text-label-md text-primary font-bold">72%</span>
-</div>
-</td>
-<td class="px-xl py-6">
-<span class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-label-sm font-bold uppercase">Processing</span>
-</td>
-<td class="px-xl py-6 text-on-surface-variant font-medium">14:45 (Today)</td>
-</tr>
-<tr class="hover:bg-surface-container-lowest transition-colors">
-<td class="px-xl py-6 font-bold text-primary">#BCH-8830-Y</td>
-<td class="px-xl py-6">
-<div class="flex items-center gap-3">
-<div class="w-8 h-8 rounded bg-secondary-container flex items-center justify-center text-primary">
-<span class="material-symbols-outlined text-sm">settings_input_component</span>
-</div>
-<span class="text-on-surface font-medium">Line Beta (Plastics)</span>
-</div>
-</td>
-<td class="px-xl py-6 min-w-[200px]">
-<div class="flex items-center gap-4">
-<div class="flex-1 h-2 bg-surface-container-low rounded-full overflow-hidden">
-<div class="h-full w-[24%] bg-primary rounded-full"></div>
-</div>
-<span class="text-label-md text-primary font-bold">24%</span>
-</div>
-</td>
-<td class="px-xl py-6">
-<span class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-label-sm font-bold uppercase">Initiating</span>
-</td>
-<td class="px-xl py-6 text-on-surface-variant font-medium">18:20 (Today)</td>
-</tr>
-<tr class="hover:bg-surface-container-lowest transition-colors">
-<td class="px-xl py-6 font-bold text-primary">#BCH-8827-Z</td>
-<td class="px-xl py-6">
-<div class="flex items-center gap-3">
-<div class="w-8 h-8 rounded bg-secondary-container flex items-center justify-center text-primary">
-<span class="material-symbols-outlined text-sm">biotech</span>
-</div>
-<span class="text-on-surface font-medium">Line Gamma (Metal)</span>
-</div>
-</td>
-<td class="px-xl py-6 min-w-[200px]">
-<div class="flex items-center gap-4">
-<div class="flex-1 h-2 bg-surface-container-low rounded-full overflow-hidden">
-<div class="h-full w-[98%] bg-primary rounded-full"></div>
-</div>
-<span class="text-label-md text-primary font-bold">98%</span>
-</div>
-</td>
-<td class="px-xl py-6">
-<span class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant text-label-sm font-bold uppercase">Finalizing</span>
-</td>
-<td class="px-xl py-6 text-on-surface-variant font-medium">13:10 (Completed)</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<!-- Visual Asset Section -->
-<div class="relative h-[400px] rounded-xl overflow-hidden shadow-[0px_12px_32px_rgba(27,67,50,0.12)]">
-<img class="w-full h-full object-cover" data-alt="An expansive, ultra-modern recycling and waste management facility with high ceilings and a clean industrial aesthetic. The facility features advanced automated sorting lines and machinery, bathed in a mix of natural skylight and bright, cool-toned LED lighting. The color palette emphasizes deep forest greens and soft mint accents on the equipment, reflecting an eco-friendly technological approach. The atmosphere is orderly, productive, and sterile, representing the peak of sustainable industrial operations." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdb7u1SFJbh-5R4kFW7rsIh74xdNjkTXyV6MP0ERCxUxBYKijVKu-9BCJrOEu7mCqB_b6bncAiYw9ald1ZXxDsrAYPow8b5UaUKR1BZf8O6pjzvX2q5gY3yumTPfjHHS7hMkDzkLNZ1su9noLj7_NUBcKr726Vg1jqinQRhJ2aYE0KSydke792k573_3XMIjavUXKyH5KQqchXkps_5TMFOJbPnECnQEaW8_PZB089cRkP586b1232Snr-EZumyEQqd9U0RpQ2lGs"/>
-<div class="absolute inset-0 bg-gradient-to-r from-primary/80 to-transparent flex flex-col justify-center p-xl max-w-xl">
-<span class="text-on-primary/60 text-label-sm uppercase tracking-widest font-bold mb-4">Industrial Insight</span>
-<h2 class="text-display-lg text-on-primary mb-6">Our Path to Zero Waste.</h2>
-<p class="text-body-lg text-on-primary/80 mb-8">Integrated telemetry monitoring ensures every kilogram of industrial waste is accounted for and optimized for reclamation.</p>
-<button class="w-fit px-6 py-3 bg-on-primary text-primary font-bold rounded-xl hover:bg-secondary-container transition-all">Download Environmental Report</button>
-</div>
-</div>
-</main>
-</div>
-</body></html>
+<div class="grid gap-6 xl:grid-cols-2">
+<section class="rounded-2xl border bg-white p-6 shadow-sm"><h2 class="text-lg font-semibold text-emerald-950">Catat Pengumpulan</h2><p class="mb-4 text-sm text-slate-500">Petugas harus tersedia di halaman Karyawan.</p>
+@if($karyawan->isEmpty())<div class="rounded-xl bg-amber-50 p-4 text-sm text-amber-800">Belum ada karyawan. <a class="font-semibold underline" href="{{ route('admin.karyawan') }}">Tambahkan karyawan dahulu</a>.</div>@else<form method="POST" action="{{ route('admin.waste.pengumpulan.store') }}" class="grid gap-4 md:grid-cols-2">@csrf
+<label class="text-sm font-medium">Karyawan<select name="id_karyawan" required class="mt-1 w-full rounded-xl border-slate-300"><option value="">Pilih petugas</option>@foreach($karyawan as $pegawai)<option value="{{ $pegawai->id_karyawan }}" @selected(old('id_karyawan')==$pegawai->id_karyawan)>{{ $pegawai->nama }} — {{ $pegawai->jabatan }}</option>@endforeach</select></label>
+<label class="text-sm font-medium">Tanggal<input type="date" name="tanggal" value="{{ old('tanggal',now()->format('Y-m-d')) }}" required class="mt-1 w-full rounded-xl border-slate-300"></label><label class="text-sm font-medium">Sumber Sampah<input name="sumber" value="{{ old('sumber') }}" maxlength="100" required class="mt-1 w-full rounded-xl border-slate-300" placeholder="Pabrik / lokasi"></label><label class="text-sm font-medium">Berat (kg)<input type="number" step="0.01" min="0.01" name="berat" value="{{ old('berat') }}" required class="mt-1 w-full rounded-xl border-slate-300"></label><label class="text-sm font-medium md:col-span-2">Status<select name="status" required class="mt-1 w-full rounded-xl border-slate-300">@foreach(['Dikumpulkan','Dalam Pemilahan','Selesai Dipilah'] as $status)<option @selected(old('status')===$status)>{{ $status }}</option>@endforeach</select></label><button class="rounded-xl bg-emerald-950 px-4 py-2.5 font-semibold text-white md:col-span-2">Simpan Pengumpulan</button></form>@endif</section>
+<section class="rounded-2xl border bg-white p-6 shadow-sm"><h2 class="text-lg font-semibold text-emerald-950">Catat Hasil Pemilahan</h2><p class="mb-4 text-sm text-slate-500">Berat pemilahan tidak dapat melebihi berat pengumpulan.</p>
+@if($pengumpulan->isEmpty())<div class="rounded-xl bg-slate-100 p-4 text-sm text-slate-600">Belum ada pengumpulan yang dapat dipilah.</div>@else<form method="POST" action="{{ route('admin.waste.pemilahan.store') }}" class="grid gap-4">@csrf<label class="text-sm font-medium">Data Pengumpulan<select name="id_pengumpulan" required class="mt-1 w-full rounded-xl border-slate-300"><option value="">Pilih pengumpulan</option>@foreach($pengumpulan as $item) @php($sisa=(float)$item->berat-(float)$item->pemilahan->sum('berat')) @if($sisa>0)<option value="{{ $item->id_pengumpulan }}" @selected(old('id_pengumpulan')==$item->id_pengumpulan)>#{{ $item->id_pengumpulan }} · {{ $item->sumber }} · sisa {{ number_format($sisa,2,',','.') }} kg</option>@endif @endforeach</select></label><div class="grid gap-4 md:grid-cols-2"><label class="text-sm font-medium">Jenis Sampah<input name="jenis_sampah" value="{{ old('jenis_sampah') }}" maxlength="50" required class="mt-1 w-full rounded-xl border-slate-300" placeholder="Organik / Plastik / Logam"></label><label class="text-sm font-medium">Berat (kg)<input type="number" step="0.01" min="0.01" name="berat" value="{{ old('berat') }}" required class="mt-1 w-full rounded-xl border-slate-300"></label></div><button class="rounded-xl bg-emerald-950 px-4 py-2.5 font-semibold text-white">Simpan Pemilahan</button></form>@endif</section></div>
+<section class="overflow-hidden rounded-2xl border bg-white shadow-sm"><div class="border-b p-6"><h2 class="text-lg font-semibold text-emerald-950">Riwayat Pengumpulan</h2></div><div class="overflow-x-auto"><table class="w-full text-left text-sm"><thead class="bg-slate-50 text-xs uppercase text-slate-500"><tr><th class="px-5 py-4">ID/Tanggal</th><th class="px-5 py-4">Petugas</th><th class="px-5 py-4">Sumber</th><th class="px-5 py-4">Berat</th><th class="px-5 py-4">Terpilah</th><th class="px-5 py-4">Status</th><th class="px-5 py-4 text-right">Aksi</th></tr></thead><tbody class="divide-y">@forelse($pengumpulan as $item) @php($beratTerpilah=(float)$item->pemilahan->sum('berat'))
+<tr><td class="px-5 py-4"><p class="font-semibold">#{{ $item->id_pengumpulan }}</p><p class="text-xs text-slate-500">{{ optional($item->tanggal)->format('d M Y') }}</p></td><td class="px-5 py-4">{{ $item->karyawan->nama ?? 'Karyawan tidak ditemukan' }}</td><td class="px-5 py-4">{{ $item->sumber }}</td><td class="px-5 py-4 font-semibold">{{ number_format((float)$item->berat,2,',','.') }} kg</td><td class="px-5 py-4">{{ number_format($beratTerpilah,2,',','.') }} kg</td><td class="px-5 py-4"><span class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-800">{{ $item->status ?: '-' }}</span></td><td class="px-5 py-4"><div class="flex justify-end gap-2"><button type="button" onclick="document.getElementById('edit-p-{{ $item->id_pengumpulan }}').classList.toggle('hidden')" class="rounded-lg border px-3 py-2 text-emerald-800">Edit</button><form method="POST" action="{{ route('admin.waste.pengumpulan.destroy',$item) }}" onsubmit="return confirm('Hapus pengumpulan dan seluruh hasil pemilahannya?')">@csrf @method('DELETE')<button class="rounded-lg border border-red-200 px-3 py-2 text-red-700">Hapus</button></form></div></td></tr>
+<tr id="edit-p-{{ $item->id_pengumpulan }}" class="hidden bg-emerald-50/60"><td colspan="7" class="p-5"><form method="POST" action="{{ route('admin.waste.pengumpulan.update',$item) }}" class="grid gap-3 md:grid-cols-5">@csrf @method('PUT')<select name="id_karyawan" required class="rounded-xl border-slate-300">@foreach($karyawan as $pegawai)<option value="{{ $pegawai->id_karyawan }}" @selected($item->id_karyawan==$pegawai->id_karyawan)>{{ $pegawai->nama }}</option>@endforeach</select><input type="date" name="tanggal" value="{{ optional($item->tanggal)->format('Y-m-d') }}" required class="rounded-xl border-slate-300"><input name="sumber" value="{{ $item->sumber }}" required class="rounded-xl border-slate-300"><input type="number" step="0.01" min="{{ max(0.01,$beratTerpilah) }}" name="berat" value="{{ $item->berat }}" required class="rounded-xl border-slate-300"><select name="status" class="rounded-xl border-slate-300">@foreach(['Dikumpulkan','Dalam Pemilahan','Selesai Dipilah'] as $status)<option @selected($item->status===$status)>{{ $status }}</option>@endforeach</select><button class="rounded-xl bg-emerald-950 px-4 py-2 text-white md:col-span-5">Simpan Perubahan</button></form></td></tr>
+@empty<tr><td colspan="7" class="px-6 py-14 text-center text-slate-500">Belum ada data pengumpulan.</td></tr>@endforelse</tbody></table></div></section>
+<div class="grid gap-6 xl:grid-cols-3"><section class="rounded-2xl border bg-white p-6"><h2 class="mb-4 text-lg font-semibold text-emerald-950">Komposisi Sampah</h2><div class="space-y-3">@forelse($jenisSampah as $jenis)<div class="flex items-center justify-between rounded-xl bg-slate-50 p-3"><span>{{ $jenis->jenis }}</span><strong>{{ number_format($jenis->berat,2,',','.') }} kg</strong></div>@empty<p class="text-sm text-slate-500">Komposisi akan muncul setelah pemilahan dicatat.</p>@endforelse</div></section>
+<section class="overflow-hidden rounded-2xl border bg-white shadow-sm xl:col-span-2"><div class="border-b p-6"><h2 class="text-lg font-semibold text-emerald-950">Riwayat Pemilahan</h2></div><div class="overflow-x-auto"><table class="w-full text-left text-sm"><thead class="bg-slate-50 text-xs uppercase text-slate-500"><tr><th class="px-5 py-4">ID</th><th class="px-5 py-4">Pengumpulan</th><th class="px-5 py-4">Jenis</th><th class="px-5 py-4">Berat</th><th class="px-5 py-4 text-right">Aksi</th></tr></thead><tbody class="divide-y">@forelse($pemilahan as $item)<tr><td class="px-5 py-4 font-semibold">#{{ $item->id_pemilahan }}</td><td class="px-5 py-4">#{{ $item->id_pengumpulan }} · {{ $item->pengumpulan->sumber ?? '-' }}<p class="text-xs text-slate-500">{{ $item->pengumpulan->karyawan->nama ?? '-' }}</p></td><td class="px-5 py-4">{{ $item->jenis_sampah }}</td><td class="px-5 py-4 font-semibold">{{ number_format((float)$item->berat,2,',','.') }} kg</td><td class="px-5 py-4"><form method="POST" action="{{ route('admin.waste.pemilahan.destroy',$item) }}" class="text-right" onsubmit="return confirm('Hapus data pemilahan ini?')">@csrf @method('DELETE')<button class="rounded-lg border border-red-200 px-3 py-2 text-red-700">Hapus</button></form></td></tr>@empty<tr><td colspan="5" class="px-6 py-14 text-center text-slate-500">Belum ada hasil pemilahan.</td></tr>@endforelse</tbody></table></div></section></div>
+</div></main></div></body></html>
+

@@ -96,21 +96,5 @@ $fiberImages = [
     </div>
 </section>
 
-<section class="py-20">
-    <div class="eco-container grid gap-8 md:grid-cols-[.9fr_1.1fr] md:items-center">
-        <div>
-            <span class="eco-badge">Kontak Pembelian</span>
-            <h2 class="mt-4 text-3xl font-extrabold text-[#0B2F23]">Butuh penawaran produk dalam jumlah besar?</h2>
-            <p class="mt-4 leading-7 text-slate-600">Tim kami siap membantu kebutuhan RDF, FRP, kebun, proyek CSR, kantor, dan industri.</p>
-        </div>
-        <form class="eco-card grid gap-4 p-6">
-            <input class="eco-input" placeholder="Nama Perusahaan">
-            <input class="eco-input" placeholder="Email / WhatsApp">
-            <textarea class="eco-input min-h-28" placeholder="Produk dan jumlah yang dibutuhkan"></textarea>
-            <button class="eco-btn eco-btn-primary">Kirim Permintaan</button>
-        </form>
-    </div>
-</section>
-
 @include('partials.footer')
 @endsection

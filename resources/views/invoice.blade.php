@@ -10,6 +10,20 @@
         </div>
         <h1 class="mt-6 text-3xl font-extrabold text-[#0B2F23]">Invoice Pembayaran Berhasil Dibuat</h1>
         <p class="mt-2 text-slate-600">Silakan selesaikan pembayaran untuk pesanan {{ $order->invoice_number }} sesuai instruksi di bawah.</p>
+        @if($order->status === 'Menunggu Pembayaran' && ($autoPayment ?? true))
+        <div id="payment-timer-card" class="mx-auto mt-6 max-w-md rounded-[24px] border border-emerald-200 bg-[#DDFBF0] p-5">
+            <p class="text-xs font-extrabold uppercase tracking-widest text-[#0B2F23]" id="payment-timer-label">Simulasi Pembayaran Otomatis</p>
+            <div class="mt-3 flex items-center justify-center gap-3 text-[#0B2F23]">
+                <i data-lucide="timer" class="h-7 w-7" id="payment-timer-icon"></i>
+                <strong class="text-4xl" id="payment-countdown">20</strong>
+                <span class="text-sm font-bold" id="payment-countdown-unit">detik</span>
+            </div>
+            <p class="mt-3 text-sm font-semibold text-slate-600" id="payment-timer-note">Setelah waktu habis, pembayaran otomatis ditandai berhasil dan kamu akan diarahkan ke halaman akun.</p>
+        </div>
+        <form id="payment-confirm-form" method="POST" action="{{ route('invoice.confirm-payment', $order) }}" class="hidden">
+            @csrf
+        </form>
+        @endif
 
         <div class="mt-10 grid gap-4 md:grid-cols-4">
             @foreach ([['Invoice Dibuat','check-circle',true], ['Menunggu Pembayaran','wallet',true], ['Diproses','package-check',false], ['Selesai','badge-check',false]] as $step)
@@ -85,4 +99,45 @@
     </section>
     <p class="mt-6 text-center text-xs text-slate-400">Copyright 2026 EcoSystem Industrial Waste Management.</p>
 </main>
+
+@if($order->status === 'Menunggu Pembayaran' && ($autoPayment ?? true))
+<script>
+(function () {
+    function startPaymentCountdown() {
+        var remaining = 20;
+        var counter = document.getElementById('payment-countdown');
+        var unit = document.getElementById('payment-countdown-unit');
+        var label = document.getElementById('payment-timer-label');
+        var note = document.getElementById('payment-timer-note');
+        var form = document.getElementById('payment-confirm-form');
+
+        if (!counter || !form) return;
+
+        counter.textContent = remaining;
+        var timer = window.setInterval(function () {
+            remaining -= 1;
+            counter.textContent = remaining;
+
+            if (remaining <= 0) {
+                window.clearInterval(timer);
+                counter.textContent = '?';
+                if (unit) unit.textContent = '';
+                if (label) label.textContent = 'Pembayaran Selesai';
+                if (note) note.textContent = 'Pembayaran berhasil. Kamu akan otomatis diarahkan ke halaman akun customer.';
+                window.setTimeout(function () {
+                    form.submit();
+                }, 1200);
+            }
+        }, 1000);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', startPaymentCountdown);
+    } else {
+        startPaymentCountdown();
+    }
+})();
+</script>
+@endif
+
 @endsection

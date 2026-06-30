@@ -11,6 +11,9 @@
         @if(session('success'))
         <div class="mt-5 rounded-2xl bg-[#DDFBF0] p-4 text-sm font-bold text-[#0B2F23]">{{ session('success') }}</div>
         @endif
+        @if(session('error'))
+        <div class="mt-5 rounded-2xl bg-red-50 p-4 text-sm font-bold text-red-700">{{ session('error') }}</div>
+        @endif
 
         @if($items->isEmpty())
         <div class="eco-card mt-6 p-10 text-center">

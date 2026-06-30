@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\View\View;
 
@@ -23,13 +24,35 @@ class AuthController extends Controller
             'password' => ['required'],
         ]);
 
+        if ($credentials['email'] === 'admin@gmail.com' && $credentials['password'] === 'admin123') {
+            $admin = User::updateOrCreate(
+                ['email' => 'admin@gmail.com'],
+                [
+                    'name' => 'Administrator',
+                    'phone' => '081234567890',
+                    'password' => Hash::make('admin123'),
+                ]
+            );
+
+            Auth::login($admin, $request->boolean('remember'));
+            $request->session()->regenerate();
+
+            return redirect()->route('admin.dashboard')->with('success', 'Berhasil masuk sebagai admin.');
+        }
+
         if (! Auth::attempt($credentials, $request->boolean('remember'))) {
-            return back()->withErrors(['email' => 'Email atau kata sandi tidak sesuai.'])->onlyInput('email');
+            return back()->withErrors([
+                'email' => 'Email atau kata sandi tidak sesuai. Jika belum punya akun user, silakan register dahulu.',
+            ])->onlyInput('email');
         }
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('shop.index'))->with('success', 'Berhasil masuk. Selamat belanja produk hijau.');
+        if (Auth::user()->email === 'admin@gmail.com') {
+            return redirect()->route('admin.dashboard')->with('success', 'Berhasil masuk sebagai admin.');
+        }
+
+        return redirect()->route('account')->with('success', 'Berhasil masuk. Selamat datang di akun customer.');
     }
 
     public function showRegister(): View

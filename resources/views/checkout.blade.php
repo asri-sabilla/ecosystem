@@ -17,12 +17,12 @@
                 <div class="eco-card p-6">
                     <h2 class="mb-5 text-xl font-extrabold text-[#0B2F23]">Informasi Pengiriman</h2>
                     <div class="grid gap-4 md:grid-cols-2">
-                        <input name="recipient_name" value="{{ old('recipient_name', auth()->user()->name) }}" class="eco-input" placeholder="Nama lengkap" required>
-                        <input name="phone" value="{{ old('phone', auth()->user()->phone) }}" class="eco-input" placeholder="Nomor telepon" required>
-                        <input name="email" value="{{ old('email', auth()->user()->email) }}" class="eco-input md:col-span-2" placeholder="Email" required>
-                        <input name="city" value="{{ old('city') }}" class="eco-input" placeholder="Kota" required>
-                        <input name="postal_code" value="{{ old('postal_code') }}" class="eco-input" placeholder="Kode pos">
-                        <textarea name="address" class="eco-input min-h-28 md:col-span-2" placeholder="Alamat lengkap" required>{{ old('address') }}</textarea>
+                        <input name="recipient_name" value="{{ old('recipient_name', auth()->user()->name) }}" class="eco-input-h1" placeholder="Nama lengkap" required>
+                        <input name="phone" value="{{ old('phone', auth()->user()->phone) }}" class="eco-input-h1" placeholder="Nomor telepon" required>
+                        <input name="email" value="{{ old('email', auth()->user()->email) }}" class="eco-input-h1 md:col-span-2" placeholder="Email" required>
+                        <input name="city" value="{{ old('city') }}" class="eco-input-h1" placeholder="Kota" required>
+                        <input name="postal_code" value="{{ old('postal_code') }}" class="eco-input-h1" placeholder="Kode pos">
+                        <textarea name="address" class="eco-input-h1 min-h-28 md:col-span-2" placeholder="Alamat lengkap" required>{{ old('address') }}</textarea>
                     </div>
                 </div>
                 <div class="eco-card p-6">

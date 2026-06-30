@@ -8,7 +8,7 @@
 @php
 $user = auth()->user();
 $initials = strtoupper(substr($user->name, 0, 2));
-$activeOrders = $orders->whereIn('status', ['Menunggu Pembayaran', 'Sedang Diproses']);
+$activeOrders = $orders->whereIn('status', ['Menunggu Pembayaran', 'Pembayaran Berhasil', 'Processing', 'Shipped']);
 @endphp
 
 <main class="eco-ice min-h-screen py-10">
@@ -53,10 +53,10 @@ $activeOrders = $orders->whereIn('status', ['Menunggu Pembayaran', 'Sedang Dipro
                 <h1 class="text-2xl font-extrabold text-[#0B2F23]">Akun Saya</h1>
                 <p class="mt-1 text-sm text-slate-500">Informasi dasar akun pelanggan EcoSystem.</p>
                 <div class="mt-6 grid gap-4 md:grid-cols-2">
-                    <label class="grid gap-2 text-sm font-bold text-slate-600">Nama Lengkap<input class="eco-input" value="{{ $user->name }}" readonly></label>
-                    <label class="grid gap-2 text-sm font-bold text-slate-600">Email<input class="eco-input" value="{{ $user->email }}" readonly></label>
-                    <label class="grid gap-2 text-sm font-bold text-slate-600">Nomor Telepon<input class="eco-input" value="{{ $user->phone ?? 'Belum diisi' }}" readonly></label>
-                    <label class="grid gap-2 text-sm font-bold text-slate-600">Status Akun<input class="eco-input" value="Aktif" readonly></label>
+                    <label class="grid gap-2 text-sm font-bold text-slate-600">Nama Lengkap<input class="eco-input-h1" value="{{ $user->name }}" readonly></label>
+                    <label class="grid gap-2 text-sm font-bold text-slate-600">Email<input class="eco-input-h1" value="{{ $user->email }}" readonly></label>
+                    <label class="grid gap-2 text-sm font-bold text-slate-600">Nomor Telepon<input class="eco-input-h1" value="{{ $user->phone ?? 'Belum diisi' }}" readonly></label>
+                    <label class="grid gap-2 text-sm font-bold text-slate-600">Status Akun<input class="eco-input-h1" value="Aktif" readonly></label>
                 </div>
             </div>
 
@@ -110,7 +110,7 @@ $activeOrders = $orders->whereIn('status', ['Menunggu Pembayaran', 'Sedang Dipro
                             <strong class="text-[#0B2F23]">Pesanan #{{ $order->invoice_number }}</strong>
                             <span class="eco-badge">{{ $order->status }}</span>
                         </div>
-                        <p class="mt-2 text-sm leading-6 text-slate-600">Pembayaran via {{ $order->payment_method }} - {{ $order->payment_channel }} menunggu konfirmasi.</p>
+                        <p class="mt-2 text-sm leading-6 text-slate-600">@if($order->status === 'Pembayaran Berhasil') Pembayaran berhasil dan pesanan sedang menunggu diproses admin. @elseif($order->status === 'Menunggu Pembayaran') Pembayaran via {{ $order->payment_method }} - {{ $order->payment_channel }} menunggu konfirmasi. @else Status pesanan saat ini: {{ $order->status }}. @endif</p>
                     </div>
                     @empty
                     <p class="rounded-2xl bg-[#F4F7FC] p-5 text-sm font-semibold text-slate-500">Belum ada notifikasi aktif.</p>

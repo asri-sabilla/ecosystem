@@ -102,10 +102,11 @@
             },
         }
     </script>
-<style>
+<style>html{font-size:14px}
         body { font-family: 'Inter', sans-serif; background-color: #f9f9f9; }
         .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
         .glass-card { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px); }
+        .chart-tooltip { position: fixed; z-index: 120; pointer-events: none; transform: translate(-50%, -120%); background: #012d1d; color: #fff; padding: 8px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; box-shadow: 0 12px 28px rgba(1,45,29,.18); opacity: 0; transition: opacity .12s ease; white-space: nowrap; }
     </style>
 </head>
 <body class="text-on-background">
@@ -122,37 +123,36 @@
 </div>
 </div>
 <nav class="flex-1 space-y-1">
-<a class="text-primary font-bold bg-secondary-container/30 border-r-4 border-primary flex items-center px-6 py-3 transition-colors" href="#">
+<a class="text-primary font-bold bg-secondary-container/30 border-r-4 border-primary flex items-center px-6 py-3 transition-colors" href="{{ route('admin.dashboard') }}">
 <span class="material-symbols-outlined mr-3">dashboard</span>
 <span class="font-label-md text-label-md">Dashboard</span>
 </a>
-<a class="text-on-surface-variant flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 hover:text-primary" href="#">
+<a class="text-on-surface-variant flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 hover:text-primary" href="{{ route('admin.produk') }}">
 <span class="material-symbols-outlined mr-3">inventory_2</span>
 <span class="font-label-md text-label-md">Products</span>
 </a>
-<a class="text-on-surface-variant flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 hover:text-primary" href="#">
+<a class="text-on-surface-variant flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 hover:text-primary" href="{{ route('admin.order') }}">
 <span class="material-symbols-outlined mr-3">shopping_cart</span>
 <span class="font-label-md text-label-md">Orders</span>
 </a>
-<a class="text-on-surface-variant flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 hover:text-primary" href="#">
+<a class="text-on-surface-variant flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 hover:text-primary" href="{{ route('admin.karyawan') }}">
+<span class="material-symbols-outlined mr-3">badge</span>
+<span class="font-label-md text-label-md">Karyawan</span>
+</a><a class="text-on-surface-variant flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 hover:text-primary" href="{{ route('admin.waste') }}">
 <span class="material-symbols-outlined mr-3">recycling</span>
 <span class="font-label-md text-label-md">Waste Management</span>
 </a>
-<a class="text-on-surface-variant flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 hover:text-primary" href="#">
+<a class="text-on-surface-variant flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 hover:text-primary" href="{{ route('admin.analytics') }}">
 <span class="material-symbols-outlined mr-3">analytics</span>
 <span class="font-label-md text-label-md">Analytics</span>
 </a>
-<a class="text-on-surface-variant flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 hover:text-primary" href="#">
+<a class="text-on-surface-variant flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 hover:text-primary" href="{{ route('admin.report') }}">
 <span class="material-symbols-outlined mr-3">description</span>
 <span class="font-label-md text-label-md">Reports</span>
 </a>
-<a class="text-on-surface-variant flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 hover:text-primary" href="#">
-<span class="material-symbols-outlined mr-3">settings</span>
-<span class="font-label-md text-label-md">Settings</span>
-</a>
 </nav>
 <div class="px-6 pt-6 border-t border-surface-container">
-<a class="text-on-surface-variant flex items-center py-3 transition-colors hover:text-error" href="#">
+<a class="text-on-surface-variant flex items-center py-3 transition-colors hover:text-error" href="{{ route('logout') }}">
 <span class="material-symbols-outlined mr-3">logout</span>
 <span class="font-label-md text-label-md">Logout</span>
 </a>
@@ -173,22 +173,24 @@
 <button class="p-2 text-on-surface-variant hover:text-primary transition-colors scale-98 active:scale-95">
 <span class="material-symbols-outlined">notifications</span>
 </button>
-<button class="p-2 text-on-surface-variant hover:text-primary transition-colors scale-98 active:scale-95">
+<form id="dashboard-date-form" action="{{ route('admin.dashboard') }}" method="GET" class="flex items-center gap-2 rounded-xl bg-surface-container-low px-2 py-1">
+<input id="dashboard-date-input" class="sr-only" type="date" name="date" value="{{ $selectedDate }}"/>
+<button id="dashboard-date-button" type="button" class="p-2 text-on-surface-variant hover:text-primary transition-colors scale-98 active:scale-95" title="Pilih tanggal dashboard">
 <span class="material-symbols-outlined">calendar_today</span>
 </button>
+<span class="hidden text-xs font-semibold text-on-surface-variant sm:inline">{{ $dateFilterLabel }}</span>
+@if($selectedDate)<a href="{{ route('admin.dashboard') }}" class="text-xs font-bold text-primary hover:underline">Reset</a>@endif
+</form>
 <div class="h-8 w-[1px] bg-outline-variant mx-2"></div>
 <button class="hidden lg:flex items-center gap-2 bg-secondary text-on-secondary px-4 py-2 rounded-xl text-label-md font-bold scale-98 active:scale-95 transition-all hover:opacity-90">
                             Admin Panel
                         </button>
-<button class="bg-primary-container text-white px-4 py-2 rounded-xl text-label-md font-bold scale-98 active:scale-95 transition-all hover:bg-primary shadow-lg shadow-primary/10">
+<a href="{{ route('admin.report', $selectedDate ? ['date' => $selectedDate] : []) }}" class="bg-primary-container text-white px-4 py-2 rounded-xl text-label-md font-bold scale-98 active:scale-95 transition-all hover:bg-primary shadow-lg shadow-primary/10">
                             Create Report
-                        </button>
-<img alt="Admin Avatar" class="w-10 h-10 rounded-full border-2 border-primary-fixed-dim ml-2 object-cover" data-alt="A professional headshot of a corporate manager in a high-tech environment. The lighting is bright and clean with a soft green background, matching a modern eco-industrial aesthetic. The subject is smiling warmly, conveying competence and efficiency." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAEJ0byRg_YYw7Z5ZMkfeVfIsFsROipD1MeWftv18_nvPE344bodAmASAgaX5ylHiwICnmkUtkxwZzGZG4eUGRJRff9B8NyEKVzwEyA1ahLL9RN8VyfSBsdPFBy7arTLcmi-F-YYS5LIN0EgOaqTtNYgKtPDmsTpKJdlfWWr3vCaoMuuToe4lh3VOWFwpsqyIdtr6pAgY_Y2TjLK61eLFnaaaEBuGmIFmXZyGeU9DtVe7O8hyV86nyWTwVxn4up_-MJkycpSQTPuQ"/>
-</div>
-</div>
-</header>
+</a>
+</div></header>
 <!-- Dashboard Content -->
-<div class="p-container-padding space-y-lg overflow-y-auto">
+<div class="mx-auto w-full max-w-[1440px] p-container-padding space-y-lg overflow-y-auto">
 <!-- Welcome & AI Insight Panel -->
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
 <div class="lg:col-span-2 flex flex-col justify-center">
@@ -203,19 +205,13 @@
 <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
 <h3 class="font-label-md text-label-md uppercase tracking-wider text-primary font-bold">AI Insight Panel</h3>
 </div>
-<ul class="space-y-3">
+<ul id="admin-ai-insights" class="space-y-3">
+@foreach ($aiInsights as $index => $insight)
 <li class="flex items-start gap-3">
-<span class="material-symbols-outlined text-primary text-sm mt-1">trending_up</span>
-<p class="text-label-md text-on-secondary-fixed-variant">Penjualan produk pupuk meningkat 18% bulan ini</p>
+<span class="material-symbols-outlined {{ $index === 1 ? 'text-error' : 'text-primary' }} text-sm mt-1">{{ $index === 1 ? 'warning' : ($index === 2 ? 'bolt' : 'trending_up') }}</span>
+<p class="text-label-md text-on-secondary-fixed-variant">{{ $insight }}</p>
 </li>
-<li class="flex items-start gap-3">
-<span class="material-symbols-outlined text-error text-sm mt-1">warning</span>
-<p class="text-label-md text-on-secondary-fixed-variant">Stok produk cair diprediksi menipis dalam 7 hari</p>
-</li>
-<li class="flex items-start gap-3">
-<span class="material-symbols-outlined text-primary text-sm mt-1">bolt</span>
-<p class="text-label-md text-on-secondary-fixed-variant">Efisiensi pengolahan organik mengalami peningkatan</p>
-</li>
+@endforeach
 </ul>
 </div>
 </div>
@@ -233,7 +229,7 @@
                             </div>
 </div>
 <p class="text-on-surface-variant font-label-md mb-1">Total Penjualan</p>
-<h4 class="font-headline-md text-headline-md text-primary mb-4">Rp 450M</h4>
+<h4 id="admin-total-revenue" class="font-headline-md text-headline-md text-primary mb-4">Rp {{ number_format($totalRevenue, 0, ',', '.') }}</h4>
 <div class="h-10 w-full flex items-end gap-1">
 <div class="bg-primary-fixed-dim/40 h-2/5 w-full rounded-sm"></div>
 <div class="bg-primary-fixed-dim/40 h-3/5 w-full rounded-sm"></div>
@@ -254,8 +250,8 @@
                                 +8.2%
                             </div>
 </div>
-<p class="text-on-surface-variant font-label-md mb-1">Total Sampah Masuk</p>
-<h4 class="font-headline-md text-headline-md text-primary mb-4">1,240 Ton</h4>
+<p class="text-on-surface-variant font-label-md mb-1">Total Sampah Terpilah</p>
+<h4 class="font-headline-md text-headline-md text-primary mb-4">{{ number_format($totalWasteSorted, 2, ',', '.') }} kg</h4>
 <div class="h-10 w-full flex items-end gap-1">
 <div class="bg-primary-fixed-dim/40 h-4/5 w-full rounded-sm"></div>
 <div class="bg-primary-fixed-dim/40 h-2/5 w-full rounded-sm"></div>
@@ -277,7 +273,7 @@
                             </div>
 </div>
 <p class="text-on-surface-variant font-label-md mb-1">Produk Terjual</p>
-<h4 class="font-headline-md text-headline-md text-primary mb-4">850 Unit</h4>
+<h4 id="admin-sold-units" class="font-headline-md text-headline-md text-primary mb-4">{{ number_format($soldUnits, 0, ',', '.') }} Unit</h4>
 <div class="h-10 w-full flex items-end gap-1">
 <div class="bg-primary-fixed-dim/40 h-3/5 w-full rounded-sm"></div>
 <div class="bg-primary-fixed-dim/40 h-4/5 w-full rounded-sm"></div>
@@ -298,142 +294,215 @@
                                 +4.1%
                             </div>
 </div>
-<p class="text-on-surface-variant font-label-md mb-1">Efisiensi Produksi</p>
-<h4 class="font-headline-md text-headline-md text-primary mb-4">94.5%</h4>
+<p class="text-on-surface-variant font-label-md mb-1">Efisiensi Pemilahan</p>
+<h4 id="admin-unique-customers" class="font-headline-md text-headline-md text-primary mb-4">{{ number_format($sortingEfficiency, 1, ',', '.') }}%</h4>
 <div class="relative w-full h-2 bg-surface-container rounded-full overflow-hidden mb-4">
-<div class="absolute inset-y-0 left-0 bg-gradient-to-r from-secondary-fixed-dim to-primary-container" style="width: 94.5%"></div>
+<div class="absolute inset-y-0 left-0 bg-gradient-to-r from-secondary-fixed-dim to-primary-container" style="width: {{ min(100, $sortingEfficiency) }}%"></div>
 </div>
 <p class="text-[10px] text-on-surface-variant font-bold text-right uppercase">Target: 90%</p>
 </div>
 </div>
+
+<!-- Waste Summary Strip -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-md">
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-[0px_4px_20px_rgba(27,67,50,0.06)] border border-surface-container-low lg:col-span-2">
+<div class="flex items-center justify-between mb-4"><h3 class="font-headline-md text-body-lg font-bold text-primary">Ringkasan Sampah</h3><a href="{{ route('admin.waste') }}" class="text-label-sm font-bold text-primary">Kelola Waste</a></div>
+@php($maxDashboardWaste = max(1, (float) $wasteTypeSummary->max('weight')))
+<div class="grid gap-3 md:grid-cols-3">@forelse($wasteTypeSummary as $item)@php($width = max(4, ((float) $item->weight / $maxDashboardWaste) * 100))<div class="rounded-xl bg-surface-container-low p-4"><div class="flex justify-between text-label-sm"><span>{{ $item->type }}</span><strong>{{ number_format($item->weight,2,',','.') }} kg</strong></div><div class="mt-3 h-2 rounded-full bg-white"><div class="h-full rounded-full bg-primary" style="width: {{ $width }}%"></div></div></div>@empty<div class="rounded-xl bg-surface-container-low p-4 text-on-surface-variant md:col-span-3">Belum ada pemilahan sampah.</div>@endforelse</div>
+</div>
+<div class="bg-primary-container text-white p-lg rounded-xl shadow-[0px_4px_20px_rgba(27,67,50,0.08)]">
+<p class="text-label-sm uppercase tracking-widest opacity-80">Output utama</p>
+<h3 class="mt-2 text-headline-md font-bold">{{ $dominantWasteType ?: 'Belum ada data' }}</h3>
+<p class="mt-2 text-body-md opacity-80">{{ number_format($dominantWasteWeight,2,',','.') }} kg jenis sampah dominan untuk keputusan produksi.</p>
+</div>
+</div>
 <!-- Charts Section -->
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-lg">
-<!-- Area Chart Placeholder: Tren Penjualan -->
+<!-- Area Chart: Tren Penjualan -->
 <div class="bg-surface-container-lowest p-lg rounded-xl shadow-[0px_4px_20px_rgba(27,67,50,0.06)] border border-surface-container-low">
 <div class="flex justify-between items-center mb-6">
-<h3 class="font-headline-md text-body-lg font-bold text-primary">Tren Penjualan Bulanan</h3>
-<select class="bg-surface text-label-sm border-outline-variant rounded-lg py-1 px-3">
-<option>Last 6 Months</option>
-<option>Last Year</option>
-</select>
+<h3 class="font-headline-md text-body-lg font-bold text-primary">Tren Penjualan 7 Hari</h3>
+<span class="text-label-sm text-on-surface-variant">Hover grafik untuk angka</span>
 </div>
-<div class="relative h-64 w-full flex items-end justify-between px-4 overflow-hidden border-b border-l border-outline-variant/30">
-<!-- SVG for area chart look -->
-<svg class="absolute inset-0 w-full h-full" preserveaspectratio="none">
-<path d="M0 256 L0 180 C 100 150, 200 200, 300 120 C 400 60, 500 140, 600 80 L600 256 Z" fill="url(#grad1)" fill-opacity="0.2"></path>
-<path d="M0 180 C 100 150, 200 200, 300 120 C 400 60, 500 140, 600 80" fill="none" stroke="#1b4332" stroke-width="3"></path>
-<defs>
-<lineargradient id="grad1" x1="0%" x2="0%" y1="0%" y2="100%">
-<stop offset="0%" style="stop-color:#1b4332;stop-opacity:1"></stop>
-<stop offset="100%" style="stop-color:#1b4332;stop-opacity:0"></stop>
-</lineargradient>
-</defs>
-</svg>
-<div class="z-10 text-[10px] text-on-surface-variant">Jan</div>
-<div class="z-10 text-[10px] text-on-surface-variant">Feb</div>
-<div class="z-10 text-[10px] text-on-surface-variant">Mar</div>
-<div class="z-10 text-[10px] text-on-surface-variant">Apr</div>
-<div class="z-10 text-[10px] text-on-surface-variant">May</div>
-<div class="z-10 text-[10px] text-on-surface-variant">Jun</div>
+@php($maxDailyRevenue = max(1, (int) $dailySales->max('revenue')))
+<div class="h-52 w-full flex items-end gap-3 px-4 border-b border-l border-outline-variant/30">
+@forelse ($dailySales as $day)
+@php($height = max(8, ((int) $day->revenue / $maxDailyRevenue) * 100))
+<div class="flex flex-1 flex-col items-center gap-2 h-full justify-end">
+<div class="chart-hover w-full rounded-t-sm bg-primary-container hover:bg-primary transition-colors" style="height: {{ $height }}%" data-tooltip="{{ \Carbon\Carbon::parse($day->date)->format('d M') }}: {{ $day->orders }} order, Rp {{ number_format($day->revenue, 0, ',', '.') }}"></div>
+<span class="text-[10px] text-on-surface-variant">{{ \Carbon\Carbon::parse($day->date)->format('d M') }}</span>
 </div>
+@empty
+<div class="flex h-full w-full items-center justify-center text-on-surface-variant">Belum ada data penjualan.</div>
+@endforelse
 </div>
-<!-- Bar Chart Placeholder: Pengolahan Sampah -->
+</div><!-- Bar Chart: Kategori Produk -->
 <div class="bg-surface-container-lowest p-lg rounded-xl shadow-[0px_4px_20px_rgba(27,67,50,0.06)] border border-surface-container-low">
 <div class="flex justify-between items-center mb-6">
-<h3 class="font-headline-md text-body-lg font-bold text-primary">Grafik Pengolahan Sampah</h3>
-<div class="flex gap-4">
-<div class="flex items-center gap-1">
-<div class="w-3 h-3 bg-primary rounded-full"></div>
-<span class="text-[10px] font-bold text-on-surface-variant uppercase">Organic</span>
+<h3 class="font-headline-md text-body-lg font-bold text-primary">Grafik Kategori Produk</h3>
+<span class="text-label-sm text-on-surface-variant">Revenue per kategori</span>
 </div>
-<div class="flex items-center gap-1">
-<div class="w-3 h-3 bg-secondary-fixed-dim rounded-full"></div>
-<span class="text-[10px] font-bold text-on-surface-variant uppercase">Plastic</span>
+@php($maxCategoryRevenue = max(1, (int) $categoryPerformance->max('revenue')))
+<div class="h-52 flex items-end justify-around gap-4 pb-2 px-4 border-b border-outline-variant/30">
+@forelse ($categoryPerformance->take(6) as $category)
+@php($height = max(8, ((int) $category->revenue / $maxCategoryRevenue) * 100))
+<div class="flex flex-col items-center gap-2 w-full max-w-[80px] h-full justify-end">
+<div class="chart-hover w-full bg-primary rounded-t-sm hover:bg-secondary transition-colors" style="height: {{ $height }}%" data-tooltip="{{ $category->category }}: {{ number_format($category->units, 0, ',', '.') }} unit, Rp {{ number_format($category->revenue, 0, ',', '.') }}"></div>
+<span class="text-[10px] text-on-surface-variant text-center">{{ $category->category }}</span>
 </div>
-</div>
-</div>
-<div class="h-64 flex items-end justify-around pb-2 px-4 border-b border-outline-variant/30">
-<div class="flex flex-col items-center gap-2 w-full max-w-[40px]">
-<div class="w-full flex flex-col-reverse h-48 gap-1">
-<div class="bg-primary h-3/4 rounded-t-sm"></div>
-<div class="bg-secondary-fixed-dim h-1/4"></div>
-</div>
-<span class="text-[10px] text-on-surface-variant">W1</span>
-</div>
-<div class="flex flex-col items-center gap-2 w-full max-w-[40px]">
-<div class="w-full flex flex-col-reverse h-48 gap-1">
-<div class="bg-primary h-2/3 rounded-t-sm"></div>
-<div class="bg-secondary-fixed-dim h-1/3"></div>
-</div>
-<span class="text-[10px] text-on-surface-variant">W2</span>
-</div>
-<div class="flex flex-col items-center gap-2 w-full max-w-[40px]">
-<div class="w-full flex flex-col-reverse h-48 gap-1">
-<div class="bg-primary h-4/5 rounded-t-sm"></div>
-<div class="bg-secondary-fixed-dim h-1/5"></div>
-</div>
-<span class="text-[10px] text-on-surface-variant">W3</span>
-</div>
-<div class="flex flex-col items-center gap-2 w-full max-w-[40px]">
-<div class="w-full flex flex-col-reverse h-48 gap-1">
-<div class="bg-primary h-3/5 rounded-t-sm"></div>
-<div class="bg-secondary-fixed-dim h-2/5"></div>
-</div>
-<span class="text-[10px] text-on-surface-variant">W4</span>
+@empty
+<div class="flex h-full w-full items-center justify-center text-on-surface-variant">Belum ada data kategori.</div>
+@endforelse
 </div>
 </div>
-</div>
-</div>
-<!-- Activity Table -->
-<div class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(27,67,50,0.06)] border border-surface-container-low overflow-hidden">
-<div class="p-lg border-b border-surface-container flex justify-between items-center">
-<h3 class="font-headline-md text-body-lg font-bold text-primary">Aktivitas Operasional Terbaru</h3>
-<button class="text-primary font-bold text-label-sm hover:underline">View All</button>
-</div>
-<div class="overflow-x-auto">
-<table class="w-full text-left">
-<thead class="bg-surface-container-low">
-<tr>
-<th class="px-lg py-3 font-label-md text-on-surface-variant uppercase text-[10px] tracking-wider">ID Batch</th>
-<th class="px-lg py-3 font-label-md text-on-surface-variant uppercase text-[10px] tracking-wider">Aktivitas</th>
-<th class="px-lg py-3 font-label-md text-on-surface-variant uppercase text-[10px] tracking-wider">Waktu</th>
-<th class="px-lg py-3 font-label-md text-on-surface-variant uppercase text-[10px] tracking-wider">Status</th>
-<th class="px-lg py-3 font-label-md text-on-surface-variant uppercase text-[10px] tracking-wider">Operator</th>
-</tr>
-</thead>
-<tbody class="divide-y divide-surface-container">
-<tr class="hover:bg-surface-container-low transition-colors">
-<td class="px-lg py-4 font-label-md text-primary">#BS-2041</td>
-<td class="px-lg py-4 text-body-md">Pengolahan Limbah Organik Sektor B</td>
-<td class="px-lg py-4 text-body-md text-on-surface-variant">10:45 AM</td>
-<td class="px-lg py-4">
-<span class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-fixed text-primary text-[10px] font-bold uppercase">Processing</span>
-</td>
-<td class="px-lg py-4 text-body-md">Siti Aminah</td>
-</tr>
-<tr class="hover:bg-surface-container-low transition-colors">
-<td class="px-lg py-4 font-label-md text-primary">#BS-2040</td>
-<td class="px-lg py-4 text-body-md">Packaging Pupuk Cair Batch 12</td>
-<td class="px-lg py-4 text-body-md text-on-surface-variant">09:15 AM</td>
-<td class="px-lg py-4">
-<span class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant text-[10px] font-bold uppercase">Completed</span>
-</td>
-<td class="px-lg py-4 text-body-md">Budi Hartono</td>
-</tr>
-<tr class="hover:bg-surface-container-low transition-colors">
-<td class="px-lg py-4 font-label-md text-primary">#BS-2039</td>
-<td class="px-lg py-4 text-body-md">Maintenance Reaktor Biogas</td>
-<td class="px-lg py-4 text-body-md text-on-surface-variant">07:30 AM</td>
-<td class="px-lg py-4">
-<span class="inline-flex items-center px-3 py-1 rounded-full bg-error-container text-error text-[10px] font-bold uppercase">Scheduled</span>
-</td>
-<td class="px-lg py-4 text-body-md">System Auto</td>
-</tr>
-</tbody>
 </table>
 </div>
 </div>
 </div>
 </main>
 </div>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const routes = {
+            dashboard: "{{ route('admin.dashboard') }}",
+            report: "{{ route('admin.report') }}",
+            metrics: "{{ route('admin.dashboard.metrics', $selectedDate ? ['date' => $selectedDate] : []) }}"
+        };
+
+        const dateInput = document.getElementById('dashboard-date-input');
+        const dateButton = document.getElementById('dashboard-date-button');
+        const dateForm = document.getElementById('dashboard-date-form');
+        dateButton?.addEventListener('click', () => {
+            if (dateInput?.showPicker) {
+                dateInput.showPicker();
+            } else {
+                dateInput?.click();
+            }
+        });
+        dateInput?.addEventListener('change', () => dateForm?.submit());
+        const normalize = (value) => value.replace(/\s+/g, ' ').trim().toLowerCase();
+        const setActiveButton = (button) => {
+            const group = button.parentElement;
+            if (!group) return;
+
+            group.querySelectorAll('button').forEach((item) => {
+                item.classList.remove('bg-primary', 'text-white', 'shadow-md');
+                item.classList.add('text-on-surface-variant');
+            });
+
+            button.classList.add('bg-primary', 'text-white', 'shadow-md');
+            button.classList.remove('text-on-surface-variant');
+        };
+
+        document.querySelectorAll('button').forEach((button) => {
+            button.addEventListener('click', () => {
+                const label = normalize(button.textContent);
+
+                if (label.includes('admin panel')) {
+                    window.location.href = routes.dashboard;
+                    return;
+                }
+
+                if (label.includes('create report') || label.includes('generate laporan')) {
+                    window.location.href = routes.report;
+                    return;
+                }
+
+                if (label.includes('refresh')) {
+                    window.location.reload();
+                    return;
+                }
+
+                if (label.includes('print')) {
+                    window.print();
+                    return;
+                }
+
+                if (label.includes('export') || label.includes('download') || label.includes('pdf') || label.includes('csv') || label.includes('share') || label.includes('audit')) {
+                    alert('Fitur laporan siap diproses dari halaman Reports.');
+                    return;
+                }
+
+                if (button.closest('.flex') && !button.disabled) {
+                    setActiveButton(button);
+                }
+            });
+        });
+
+        const chartTooltip = document.createElement('div');
+        chartTooltip.className = 'chart-tooltip';
+        document.body.appendChild(chartTooltip);
+        document.querySelectorAll('.chart-hover').forEach((item) => {
+            item.addEventListener('mousemove', (event) => {
+                chartTooltip.textContent = item.dataset.tooltip || '';
+                chartTooltip.style.left = `${event.clientX}px`;
+                chartTooltip.style.top = `${event.clientY}px`;
+                chartTooltip.style.opacity = '1';
+            });
+            item.addEventListener('mouseleave', () => {
+                chartTooltip.style.opacity = '0';
+            });
+        });
+        let latestOrderId = @json($latestOrderId);
+        const recentOrders = document.getElementById('admin-recent-orders');
+        const aiInsights = document.getElementById('admin-ai-insights');
+        const escapeHtml = (value) => String(value ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;');
+        const renderOrderRow = (order) => `
+            <tr class="hover:bg-surface-container-low transition-colors">
+                <td class="px-lg py-4 font-label-md text-primary">${escapeHtml(order.invoice)}</td>
+                <td class="px-lg py-4 text-body-md">${escapeHtml(order.customer)}</td>
+                <td class="px-lg py-4 text-body-md text-on-surface-variant">${escapeHtml(order.products)}</td>
+                <td class="px-lg py-4 text-body-md font-bold text-primary">${escapeHtml(order.total)}</td>
+                <td class="px-lg py-4"><span class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-fixed text-primary text-[10px] font-bold uppercase">${escapeHtml(order.status)}</span></td>
+                <td class="px-lg py-4 text-body-md text-on-surface-variant">${escapeHtml(order.date)}</td>
+            </tr>
+        `;
+
+        const updateDashboardMetrics = async () => {
+            try {
+                const response = await fetch(routes.metrics, {
+                    headers: { 'Accept': 'application/json' }
+                });
+                if (!response.ok) return;
+
+                const data = await response.json();
+                if (data.latestOrderId && data.latestOrderId !== latestOrderId) {
+                    window.location.reload();
+                    return;
+                }
+                latestOrderId = data.latestOrderId;
+                document.getElementById('admin-total-revenue').textContent = data.totalRevenue;
+                document.getElementById('admin-total-orders').textContent = `${data.totalOrders} Order`;
+                document.getElementById('admin-sold-units').textContent = `${data.soldUnits} Unit`;
+                document.getElementById('admin-unique-customers').textContent = data.uniqueCustomers;
+
+                if (recentOrders) {
+                    recentOrders.innerHTML = data.recentOrders.length
+                        ? data.recentOrders.map(renderOrderRow).join('')
+                        : '<tr><td colspan="6" class="px-lg py-8 text-center text-on-surface-variant">Belum ada pembelian dari user.</td></tr>';
+                }
+
+                if (aiInsights && Array.isArray(data.aiInsights)) {
+                    aiInsights.innerHTML = data.aiInsights.map((insight, index) => `
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined ${index === 1 ? 'text-error' : 'text-primary'} text-sm mt-1">${index === 1 ? 'warning' : (index === 2 ? 'bolt' : 'trending_up')}</span>
+                            <p class="text-label-md text-on-secondary-fixed-variant">${escapeHtml(insight)}</p>
+                        </li>
+                    `).join('');
+                }
+            } catch (error) {
+                console.warn('Dashboard metrics belum bisa diperbarui.', error);
+            }
+        };
+
+        setInterval(updateDashboardMetrics, 8000);
+    });
+</script>
 </body></html>
+
+

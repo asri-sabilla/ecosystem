@@ -6,6 +6,7 @@ use App\Models\Product;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -16,12 +17,15 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        // ==========================
+        // ADMIN
+        // ==========================
         User::updateOrCreate(
-            ['email' => 'john@example.com'],
+            ['email' => 'admin@gmail.com'],
             [
-                'name' => 'John Doe',
+                'name' => 'Administrator',
                 'phone' => '081234567890',
-                'password' => 'password',
+                'password' => Hash::make('admin123'),
             ]
         );
 
@@ -39,7 +43,8 @@ class DatabaseSeeder extends Seeder
         foreach ($products as [$name, $category, $description, $price, $imageUrl, $stock, $badge]) {
             Product::updateOrCreate(
                 ['name' => $name],
-                compact('category', 'description', 'price', 'stock', 'badge') + ['image_url' => $imageUrl]
+                compact('category', 'description', 'price', 'stock', 'badge')
+                + ['image_url' => $imageUrl]
             );
         }
     }

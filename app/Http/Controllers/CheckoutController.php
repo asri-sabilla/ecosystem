@@ -19,6 +19,12 @@ class CheckoutController extends Controller
             return redirect()->route('shop.index')->with('error', 'Keranjang masih kosong.');
         }
 
+        foreach ($cart['items'] as $item) {
+            if ($item['quantity'] > $item['product']->stock) {
+                return redirect()->route('cart.index')->with('error', "Stok {$item['product']->name} tidak mencukupi.");
+            }
+        }
+
         return view('checkout', $cart);
     }
 
@@ -44,32 +50,42 @@ class CheckoutController extends Controller
         $data['payment_channel'] = $data['payment_method'] === 'QRIS' ? 'QRIS EcoSystem' : $data['payment_channel'];
         $data['payment_reference'] = $this->paymentReference($data['payment_method'], $data['payment_channel']);
 
-        $order = DB::transaction(function () use ($cart, $data) {
-            $order = Order::create($data + [
-                'user_id' => Auth::id(),
-                'invoice_number' => 'ECO-INV-' . now()->format('YmdHis'),
-                'status' => 'Menunggu Pembayaran',
-                'subtotal' => $cart['subtotal'],
-                'discount' => $cart['discount'],
-                'total' => $cart['total'],
-                'carbon_saving' => $cart['carbonSaving'],
-            ]);
-
-            foreach ($cart['items'] as $item) {
-                $product = $item['product'];
-                $order->items()->create([
-                    'product_id' => $product->id,
-                    'product_name' => $product->name,
-                    'variant' => $product->category,
-                    'quantity' => $item['quantity'],
-                    'price' => $product->price,
-                    'subtotal' => $item['subtotal'],
+        try {
+            $order = DB::transaction(function () use ($cart, $data) {
+                $order = Order::create($data + [
+                    'user_id' => Auth::id(),
+                    'invoice_number' => 'ECO-INV-' . now()->format('YmdHis'),
+                    'status' => 'Menunggu Pembayaran',
+                    'subtotal' => $cart['subtotal'],
+                    'discount' => $cart['discount'],
+                    'total' => $cart['total'],
+                    'carbon_saving' => $cart['carbonSaving'],
                 ]);
-                $product->decrement('stock', min($product->stock, $item['quantity']));
-            }
 
-            return $order;
-        });
+                foreach ($cart['items'] as $item) {
+                    $product = $item['product'];
+                    $product->refresh();
+
+                    if ($item['quantity'] > $product->stock) {
+                        throw new \RuntimeException("Stok {$product->name} tidak mencukupi.");
+                    }
+
+                    $order->items()->create([
+                        'product_id' => $product->id,
+                        'product_name' => $product->name,
+                        'variant' => $product->category,
+                        'quantity' => $item['quantity'],
+                        'price' => $product->price,
+                        'subtotal' => $item['subtotal'],
+                    ]);
+                    $product->decrement('stock', $item['quantity']);
+                }
+
+                return $order;
+            });
+        } catch (\RuntimeException $exception) {
+            return redirect()->route('cart.index')->with('error', $exception->getMessage());
+        }
 
         session()->forget('cart');
 
@@ -80,7 +96,7 @@ class CheckoutController extends Controller
     {
         abort_unless($order->user_id === Auth::id(), 403);
 
-        return view('invoice', ['order' => $order->load('items')]);
+        return view('invoice', ['order' => $order->load('items'), 'autoPayment' => true]);
     }
 
     public function latestInvoice(): RedirectResponse
@@ -92,6 +108,17 @@ class CheckoutController extends Controller
         }
 
         return redirect()->route('invoice.show', $order);
+    }
+
+    public function confirmPayment(Order $order): RedirectResponse
+    {
+        abort_unless($order->user_id === Auth::id(), 403);
+
+        if ($order->status === 'Menunggu Pembayaran') {
+            $order->update(['status' => 'Pembayaran Berhasil']);
+        }
+
+        return redirect()->route('account')->with('success', 'Pembayaran berhasil. Pesanan Anda sudah masuk ke admin untuk diproses.');
     }
 
     private function paymentReference(string $method, string $channel): string

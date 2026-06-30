@@ -12,6 +12,7 @@
         .material-symbols-outlined {
             font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
         }
+        html { font-size: 14px; }
         body {
             font-family: 'Inter', sans-serif;
             background-color: #f9f9f9;
@@ -122,42 +123,41 @@
 <span class="material-symbols-outlined text-white" data-icon="recycling">recycling</span>
 </div>
 <div>
-<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim leading-none">EcoSystem</h1>
+<h1 class="font-headline-md text-2xl font-bold text-primary dark:text-primary-fixed-dim leading-none">EcoSystem</h1>
 <p class="text-[10px] text-on-surface-variant uppercase tracking-widest mt-1">Industrial Waste Solutions</p>
 </div>
 </div>
 <nav class="flex-1 space-y-1">
-<a class="text-on-surface-variant dark:text-on-tertiary-container flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 dark:hover:bg-primary-container/10 hover:text-primary" href="#">
+<a class="text-on-surface-variant dark:text-on-tertiary-container flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 dark:hover:bg-primary-container/10 hover:text-primary" href="{{ route('admin.dashboard') }}">
 <span class="material-symbols-outlined mr-3" data-icon="dashboard">dashboard</span>
 <span class="font-label-md text-label-md">Dashboard</span>
 </a>
-<a class="text-on-surface-variant dark:text-on-tertiary-container flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 dark:hover:bg-primary-container/10 hover:text-primary" href="#">
+<a class="text-on-surface-variant dark:text-on-tertiary-container flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 dark:hover:bg-primary-container/10 hover:text-primary" href="{{ route('admin.produk') }}">
 <span class="material-symbols-outlined mr-3" data-icon="inventory_2">inventory_2</span>
 <span class="font-label-md text-label-md">Products</span>
 </a>
-<a class="text-primary dark:text-primary-fixed-dim font-bold bg-secondary-container/30 dark:bg-primary-container/20 border-r-4 border-primary dark:border-primary-fixed-dim flex items-center px-6 py-3 transition-colors" href="#">
+<a class="text-primary dark:text-primary-fixed-dim font-bold bg-secondary-container/30 dark:bg-primary-container/20 border-r-4 border-primary dark:border-primary-fixed-dim flex items-center px-6 py-3 transition-colors" href="{{ route('admin.order') }}">
 <span class="material-symbols-outlined mr-3" data-icon="shopping_cart">shopping_cart</span>
 <span class="font-label-md text-label-md">Orders</span>
 </a>
-<a class="text-on-surface-variant dark:text-on-tertiary-container flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 dark:hover:bg-primary-container/10 hover:text-primary" href="#">
+<a class="text-on-surface-variant flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 hover:text-primary" href="{{ route('admin.karyawan') }}">
+<span class="material-symbols-outlined mr-3">badge</span>
+<span class="font-label-md text-label-md">Karyawan</span>
+</a><a class="text-on-surface-variant dark:text-on-tertiary-container flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 dark:hover:bg-primary-container/10 hover:text-primary" href="{{ route('admin.waste') }}">
 <span class="material-symbols-outlined mr-3" data-icon="recycling">recycling</span>
 <span class="font-label-md text-label-md">Waste Management</span>
 </a>
-<a class="text-on-surface-variant dark:text-on-tertiary-container flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 dark:hover:bg-primary-container/10 hover:text-primary" href="#">
+<a class="text-on-surface-variant dark:text-on-tertiary-container flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 dark:hover:bg-primary-container/10 hover:text-primary" href="{{ route('admin.analytics') }}">
 <span class="material-symbols-outlined mr-3" data-icon="analytics">analytics</span>
 <span class="font-label-md text-label-md">Analytics</span>
 </a>
-<a class="text-on-surface-variant dark:text-on-tertiary-container flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 dark:hover:bg-primary-container/10 hover:text-primary" href="#">
+<a class="text-on-surface-variant dark:text-on-tertiary-container flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 dark:hover:bg-primary-container/10 hover:text-primary" href="{{ route('admin.report') }}">
 <span class="material-symbols-outlined mr-3" data-icon="description">description</span>
 <span class="font-label-md text-label-md">Reports</span>
 </a>
-<a class="text-on-surface-variant dark:text-on-tertiary-container flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 dark:hover:bg-primary-container/10 hover:text-primary" href="#">
-<span class="material-symbols-outlined mr-3" data-icon="settings">settings</span>
-<span class="font-label-md text-label-md">Settings</span>
-</a>
 </nav>
 <div class="pt-6 mt-6 border-t border-outline-variant/30">
-<a class="text-on-surface-variant dark:text-on-tertiary-container flex items-center px-6 py-3 transition-colors hover:text-error" href="#">
+<a class="text-on-surface-variant dark:text-on-tertiary-container flex items-center px-6 py-3 transition-colors hover:text-error" href="{{ route('logout') }}">
 <span class="material-symbols-outlined mr-3" data-icon="logout">logout</span>
 <span class="font-label-md text-label-md">Logout</span>
 </a>
@@ -172,7 +172,7 @@
 <div class="flex items-center flex-1 max-w-xl">
 <div class="relative w-full">
 <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-body-md" data-icon="search">search</span>
-<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-lg font-body-md text-body-md focus:ring-2 focus:ring-primary-container/20 focus:border-primary outline-none transition-all" placeholder="Search invoices or customer names..." type="text"/>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-lg font-body-md text-sm focus:ring-2 focus:ring-primary-container/20 focus:border-primary outline-none transition-all" placeholder="Search invoices or customer names..." type="text"/>
 </div>
 </div>
 <div class="flex items-center gap-4">
@@ -189,26 +189,25 @@
 <button class="px-4 py-2 border border-outline text-on-surface font-label-md text-label-md rounded-lg hover:bg-surface-container transition-colors">Admin Panel</button>
 <button class="px-4 py-2 bg-primary text-white font-label-md text-label-md rounded-lg hover:shadow-lg transition-all scale-98 active:scale-95">Create Report</button>
 <div class="w-10 h-10 rounded-full bg-secondary-container overflow-hidden border-2 border-surface">
-<img alt="Admin Avatar" class="w-full h-full object-cover" data-alt="Close-up professional portrait of a male operations manager in a minimalist eco-industrial setting. He is wearing a clean charcoal grey suit against a soft green architectural background. The lighting is bright and airy, reflecting a high-end SaaS ERP aesthetic with professional confidence and clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4-x9NXr5Yj-ZE7Lb7JaDOysVbHQUAFrFTG3-n8qOmImnixWNeIv8MVuXfUMTrwy6xa5b06LxrVNwgZxSmOZAYfvTNiSz50uoivqsH05MceWD-wE94hrMGT_wDdJkKMkXkvyXYb7JLOkhVXhV7rl8TvBRWtsDjhpX7nvTvMWCyT3HGZBtRVQSH5a4pRBggY5EhgtZeeTKr65_Woe9aJgsR_FZxRd6FEREv_apPOqHMz4nAB5djcDVMvWY65QyA3Pkn6nYL1YfDfGk"/>
 </div>
 </div>
 </div>
 </div>
 </header>
 <!-- Page Content -->
-<div class="p-container-padding">
+<div class="mx-auto w-full max-w-[1440px] p-5">
 <div class="mb-lg flex justify-between items-end">
 <div>
-<h2 class="font-headline-lg text-headline-lg text-primary mb-1">Order Management</h2>
-<p class="font-body-md text-body-md text-on-surface-variant">Manage and monitor all incoming customer transactions and industrial logistics.</p>
+<h2 class="font-headline-lg text-3xl text-primary mb-1">Order Management</h2>
+<p class="font-body-md text-sm text-on-surface-variant">Manage and monitor all incoming customer transactions and industrial logistics.</p>
 </div>
 <div class="flex items-center gap-sm bg-white p-2 rounded-xl shadow-[0px_4px_20px_rgba(27,67,50,0.06)]">
 <span class="text-label-sm font-label-sm text-on-surface-variant px-2">Filter by Status:</span>
 <div class="flex gap-1">
-<button class="px-4 py-1.5 bg-primary text-white text-label-sm font-label-sm rounded-lg">All Orders</button>
-<button class="px-4 py-1.5 hover:bg-surface-container-low text-on-surface-variant text-label-sm font-label-sm rounded-lg transition-colors">Processing</button>
-<button class="px-4 py-1.5 hover:bg-surface-container-low text-on-surface-variant text-label-sm font-label-sm rounded-lg transition-colors">Shipped</button>
-<button class="px-4 py-1.5 hover:bg-surface-container-low text-on-surface-variant text-label-sm font-label-sm rounded-lg transition-colors">Completed</button>
+<button type="button" data-order-filter="all" class="order-filter px-4 py-1.5 bg-primary text-white text-label-sm font-label-sm rounded-lg">All Orders</button>
+<button type="button" data-order-filter="processing" class="order-filter px-4 py-1.5 hover:bg-surface-container-low text-on-surface-variant text-label-sm font-label-sm rounded-lg transition-colors">Processing</button>
+<button type="button" data-order-filter="shipped" class="order-filter px-4 py-1.5 hover:bg-surface-container-low text-on-surface-variant text-label-sm font-label-sm rounded-lg transition-colors">Shipped</button>
+<button type="button" data-order-filter="completed" class="order-filter px-4 py-1.5 hover:bg-surface-container-low text-on-surface-variant text-label-sm font-label-sm rounded-lg transition-colors">Completed</button>
 </div>
 </div>
 </div>
@@ -218,123 +217,69 @@
 <table class="w-full text-left border-collapse">
 <thead>
 <tr class="bg-surface-container-low border-b border-outline-variant">
-<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant">ID Invoice</th>
-<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant">Nama Customer</th>
-<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant">Produk</th>
-<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant">Total Harga</th>
-<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant">Status</th>
-<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant">Metode Pembayaran</th>
-<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant">Tanggal</th>
-<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant">Aksi</th>
+<th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant">ID Invoice</th>
+<th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant">Nama Customer</th>
+<th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant">Produk</th>
+<th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant">Total Harga</th>
+<th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant">Status</th>
+<th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant">Metode Pembayaran</th>
+<th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant">Tanggal</th>
+<th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant">Aksi</th>
 </tr>
 </thead>
 <tbody class="divide-y divide-outline-variant/30">
-<!-- Row 1 -->
-<tr class="hover:bg-surface-container-low/50 transition-colors">
-<td class="px-6 py-4 font-label-md text-label-md text-primary font-bold">#INV-88210</td>
-<td class="px-6 py-4">
+@forelse ($recentOrders as $order)
+@php
+    $initials = collect(explode(' ', $order->recipient_name))
+        ->filter()
+        ->map(fn ($part) => strtoupper(substr($part, 0, 1)))
+        ->take(2)
+        ->implode('');
+@endphp
+<tr class="order-row hover:bg-surface-container-low/50 transition-colors" data-status="{{ strtolower($order->status) }}">
+<td class="px-4 py-3 font-label-md text-label-md text-primary font-bold">{{ $order->invoice_number }}</td>
+<td class="px-4 py-3">
 <div class="flex items-center gap-3">
-<div class="w-8 h-8 rounded-full bg-secondary-fixed text-primary flex items-center justify-center font-bold text-[10px]">BT</div>
-<span class="font-body-md text-body-md text-on-surface">Bumi Tech Solutions</span>
+<div class="w-8 h-8 rounded-full bg-secondary-fixed text-primary flex items-center justify-center font-bold text-[10px]">{{ $initials ?: 'US' }}</div>
+<span class="font-body-md text-sm text-on-surface">{{ $order->recipient_name }}</span>
 </div>
 </td>
-<td class="px-6 py-4 font-body-md text-body-md">Recycled Polymer Bulk</td>
-<td class="px-6 py-4 font-label-md text-label-md">Rp 45.200.000</td>
-<td class="px-6 py-4">
-<span class="px-3 py-1 bg-secondary-container text-on-secondary-container text-label-sm font-label-sm rounded-full">Completed</span>
-</td>
-<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant">Bank Transfer</td>
-<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant">12 Oct 2023</td>
-<td class="px-6 py-4">
-<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined" data-icon="more_vert">more_vert</span></button>
-</td>
-</tr>
-<!-- Row 2 -->
-<tr class="hover:bg-surface-container-low/50 transition-colors">
-<td class="px-6 py-4 font-label-md text-label-md text-primary font-bold">#INV-88211</td>
-<td class="px-6 py-4">
-<div class="flex items-center gap-3">
-<div class="w-8 h-8 rounded-full bg-secondary-container text-primary flex items-center justify-center font-bold text-[10px]">AL</div>
-<span class="font-body-md text-body-md text-on-surface">Andalan Lestari PT</span>
+<td class="px-4 py-3 font-body-md text-sm">{{ $order->items->map(fn ($item) => $item->product_name . ' x ' . $item->quantity)->implode(', ') }}</td>
+<td class="px-4 py-3 font-label-md text-label-md">Rp {{ number_format($order->total, 0, ',', '.') }}</td>
+<td class="px-4 py-3">
+<div class="grid gap-2">
+<span class="w-fit px-3 py-1 bg-secondary-container text-on-secondary-container text-[11px] font-bold rounded-full">{{ $order->status }}</span>
+@if($order->status !== 'Menunggu Pembayaran')
+<form method="POST" action="{{ route('admin.order.status', $order) }}">
+@csrf @method('PATCH')
+<select name="status" onchange="this.form.submit()" class="w-36 rounded-lg border-outline-variant bg-white px-3 py-1.5 text-xs font-bold text-primary focus:ring-primary">
+@foreach(['Pembayaran Berhasil','Processing','Shipped','Completed'] as $statusOption)
+<option value="{{ $statusOption }}" @selected($order->status === $statusOption)>{{ $statusOption }}</option>
+@endforeach
+</select>
+</form>
+@else
+<span class="text-[11px] font-semibold text-amber-700">Menunggu countdown invoice</span>
+@endif
 </div>
 </td>
-<td class="px-6 py-4 font-body-md text-body-md">Bio-Degradable Resin</td>
-<td class="px-6 py-4 font-label-md text-label-md">Rp 128.500.000</td>
-<td class="px-6 py-4">
-<span class="px-3 py-1 bg-surface-container-high text-on-surface-variant text-label-sm font-label-sm rounded-full">Processing</span>
-</td>
-<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant">Credit Line</td>
-<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant">14 Oct 2023</td>
-<td class="px-6 py-4">
-<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined" data-icon="more_vert">more_vert</span></button>
+<td class="px-4 py-3 font-body-md text-sm text-on-surface-variant">{{ $order->payment_method }}{{ $order->payment_channel ? ' - ' . $order->payment_channel : '' }}</td>
+<td class="px-4 py-3 font-body-md text-sm text-on-surface-variant">{{ optional($order->created_at)->format('d M Y H:i') }}</td>
+<td class="px-4 py-3">
+<a href="{{ route('admin.order.show', $order) }}" class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined" data-icon="visibility">visibility</span></a>
 </td>
 </tr>
-<!-- Row 3 -->
-<tr class="hover:bg-surface-container-low/50 transition-colors">
-<td class="px-6 py-4 font-label-md text-label-md text-primary font-bold">#INV-88212</td>
-<td class="px-6 py-4">
-<div class="flex items-center gap-3">
-<div class="w-8 h-8 rounded-full bg-primary-fixed text-primary flex items-center justify-center font-bold text-[10px]">GI</div>
-<span class="font-body-md text-body-md text-on-surface">Green Indo Corp</span>
-</div>
-</td>
-<td class="px-6 py-4 font-body-md text-body-md">Industrial Scrap Metal</td>
-<td class="px-6 py-4 font-label-md text-label-md">Rp 89.000.000</td>
-<td class="px-6 py-4">
-<span class="px-3 py-1 bg-blue-100 text-blue-800 text-label-sm font-label-sm rounded-full">Shipped</span>
-</td>
-<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant">Bank Transfer</td>
-<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant">15 Oct 2023</td>
-<td class="px-6 py-4">
-<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined" data-icon="more_vert">more_vert</span></button>
-</td>
+@empty
+<tr>
+<td colspan="8" class="px-4 py-8 text-center text-on-surface-variant">Belum ada order user yang masuk.</td>
 </tr>
-<!-- Row 4 -->
-<tr class="hover:bg-surface-container-low/50 transition-colors">
-<td class="px-6 py-4 font-label-md text-label-md text-primary font-bold">#INV-88213</td>
-<td class="px-6 py-4">
-<div class="flex items-center gap-3">
-<div class="w-8 h-8 rounded-full bg-secondary-fixed-dim text-primary flex items-center justify-center font-bold text-[10px]">SJ</div>
-<span class="font-body-md text-body-md text-on-surface">Sinar Jaya Fab</span>
-</div>
-</td>
-<td class="px-6 py-4 font-body-md text-body-md">Organic Waste Compost</td>
-<td class="px-6 py-4 font-label-md text-label-md">Rp 12.450.000</td>
-<td class="px-6 py-4">
-<span class="px-3 py-1 bg-secondary-container text-on-secondary-container text-label-sm font-label-sm rounded-full">Completed</span>
-</td>
-<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant">E-Wallet</td>
-<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant">15 Oct 2023</td>
-<td class="px-6 py-4">
-<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined" data-icon="more_vert">more_vert</span></button>
-</td>
-</tr>
-<!-- Row 5 -->
-<tr class="hover:bg-surface-container-low/50 transition-colors">
-<td class="px-6 py-4 font-label-md text-label-md text-primary font-bold">#INV-88214</td>
-<td class="px-6 py-4">
-<div class="flex items-center gap-3">
-<div class="w-8 h-8 rounded-full bg-surface-container-high text-primary flex items-center justify-center font-bold text-[10px]">MD</div>
-<span class="font-body-md text-body-md text-on-surface">Maju Digital Lab</span>
-</div>
-</td>
-<td class="px-6 py-4 font-body-md text-body-md">E-Waste Processor</td>
-<td class="px-6 py-4 font-label-md text-label-md">Rp 215.800.000</td>
-<td class="px-6 py-4">
-<span class="px-3 py-1 bg-surface-container-high text-on-surface-variant text-label-sm font-label-sm rounded-full">Processing</span>
-</td>
-<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant">Bank Transfer</td>
-<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant">16 Oct 2023</td>
-<td class="px-6 py-4">
-<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined" data-icon="more_vert">more_vert</span></button>
-</td>
-</tr>
+@endforelse
 </tbody>
 </table>
 </div>
 <!-- Pagination -->
-<div class="px-6 py-4 flex items-center justify-between border-t border-outline-variant bg-surface-container-low/30">
-<span class="text-body-md text-on-surface-variant">Showing 1 to 5 of 240 entries</span>
+<div class="px-4 py-3 flex items-center justify-between border-t border-outline-variant bg-surface-container-low/30">
+<span class="text-body-md text-on-surface-variant">Showing {{ $recentOrders->count() }} of {{ number_format($totalOrders, 0, ',', '.') }} entries</span>
 <div class="flex items-center gap-2">
 <button class="w-10 h-10 flex items-center justify-center border border-outline-variant rounded-lg hover:bg-surface-container transition-colors">
 <span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
@@ -351,41 +296,108 @@
 </div>
 <!-- Bento Style Stats Grid -->
 <div class="mt-lg grid grid-cols-1 md:grid-cols-4 gap-gutter">
-<div class="bg-primary text-white p-6 rounded-xl shadow-lg relative overflow-hidden group">
+<div class="bg-primary text-white p-5 rounded-xl shadow-lg relative overflow-hidden group">
 <div class="absolute -right-4 -top-4 w-24 h-24 bg-white/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
 <h4 class="text-white/70 font-label-md text-label-md mb-2">Total Monthly Revenue</h4>
-<div class="text-headline-md font-bold">Rp 2.4B</div>
+<div class="text-2xl font-bold">Rp {{ number_format($monthlyRevenue, 0, ',', '.') }}</div>
 <div class="mt-4 flex items-center gap-2 text-secondary-fixed-dim">
 <span class="material-symbols-outlined text-[18px]" data-icon="trending_up">trending_up</span>
-<span class="text-label-sm font-label-sm">+12.5% from last month</span>
+<span class="text-label-sm font-label-sm">{{ number_format($totalOrders, 0, ',', '.') }} total order masuk</span>
 </div>
 </div>
-<div class="bg-white p-6 rounded-xl shadow-[0px_4px_20px_rgba(27,67,50,0.06)] border border-outline-variant/30">
+<div class="bg-white p-5 rounded-xl shadow-[0px_4px_20px_rgba(27,67,50,0.06)] border border-outline-variant/30">
 <h4 class="text-on-surface-variant font-label-md text-label-md mb-2">Active Orders</h4>
-<div class="text-headline-md font-bold text-primary">84</div>
+<div class="text-2xl font-bold text-primary">{{ number_format($totalOrders, 0, ',', '.') }}</div>
 <div class="mt-4 w-full bg-surface-container rounded-full h-1.5">
-<div class="bg-primary h-1.5 rounded-full" style="width: 65%;"></div>
+<div class="bg-primary h-1.5 rounded-full" style="width: {{ $totalOrders > 0 ? min(100, ($totalOrders / max(1, $totalOrders)) * 100) : 0 }}%;"></div>
 </div>
-<div class="mt-2 text-label-sm font-label-sm text-on-surface-variant">65% of target reached</div>
+<div class="mt-2 text-label-sm font-label-sm text-on-surface-variant">Data langsung dari checkout user</div>
 </div>
-<div class="bg-white p-6 rounded-xl shadow-[0px_4px_20px_rgba(27,67,50,0.06)] border border-outline-variant/30">
+<div class="bg-white p-5 rounded-xl shadow-[0px_4px_20px_rgba(27,67,50,0.06)] border border-outline-variant/30">
 <h4 class="text-on-surface-variant font-label-md text-label-md mb-2">Order Fulfillment Rate</h4>
-<div class="text-headline-md font-bold text-primary">98.2%</div>
+<div class="text-2xl font-bold text-primary">{{ $totalOrders > 0 ? number_format((($totalOrders - $pendingOrders) / $totalOrders) * 100, 1, ',', '.') : '0' }}%</div>
 <div class="mt-4 flex items-center gap-2 text-primary">
 <span class="material-symbols-outlined text-[18px]" data-icon="verified">verified</span>
-<span class="text-label-sm font-label-sm">High performance</span>
+<span class="text-label-sm font-label-sm">Order selain menunggu pembayaran</span>
 </div>
 </div>
-<div class="bg-white p-6 rounded-xl shadow-[0px_4px_20px_rgba(27,67,50,0.06)] border border-outline-variant/30">
+<div class="bg-white p-5 rounded-xl shadow-[0px_4px_20px_rgba(27,67,50,0.06)] border border-outline-variant/30">
 <h4 class="text-on-surface-variant font-label-md text-label-md mb-2">Pending Invoices</h4>
-<div class="text-headline-md font-bold text-error">12</div>
+<div class="text-2xl font-bold text-error">{{ number_format($pendingOrders, 0, ',', '.') }}</div>
 <div class="mt-4 flex items-center gap-2 text-on-surface-variant">
 <span class="material-symbols-outlined text-[18px]" data-icon="schedule">schedule</span>
-<span class="text-label-sm font-label-sm">Requires immediate action</span>
+<span class="text-label-sm font-label-sm">Menunggu pembayaran user</span>
 </div>
 </div>
 </div>
 </div>
 </main>
 </div>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const routes = {
+            dashboard: "{{ route('admin.dashboard') }}",
+            report: "{{ route('admin.report') }}"
+        };
+
+        const normalize = (value) => value.replace(/\s+/g, ' ').trim().toLowerCase();
+        const setActiveButton = (button) => {
+            const group = button.parentElement;
+            if (!group) return;
+
+            group.querySelectorAll('button').forEach((item) => {
+                item.classList.remove('bg-primary', 'text-white', 'shadow-md');
+                item.classList.add('text-on-surface-variant');
+            });
+
+            button.classList.add('bg-primary', 'text-white', 'shadow-md');
+            button.classList.remove('text-on-surface-variant');
+        };
+
+        document.querySelectorAll('button').forEach((button) => {
+            button.addEventListener('click', () => {
+                const label = normalize(button.textContent);
+
+                if (button.dataset.orderFilter) return;
+
+                if (label.includes('admin panel')) {
+                    window.location.href = routes.dashboard;
+                    return;
+                }
+
+                if (label.includes('create report') || label.includes('generate laporan')) {
+                    window.location.href = routes.report;
+                    return;
+                }
+
+                if (label.includes('refresh')) {
+                    window.location.reload();
+                    return;
+                }
+
+                if (label.includes('print')) {
+                    window.print();
+                    return;
+                }
+            });
+        });
+
+        const filters = document.querySelectorAll('[data-order-filter]');
+        const rows = document.querySelectorAll('.order-row');
+        filters.forEach((button) => {
+            button.addEventListener('click', () => {
+                const filter = button.dataset.orderFilter;
+                filters.forEach((item) => {
+                    item.classList.toggle('bg-primary', item === button);
+                    item.classList.toggle('text-white', item === button);
+                    item.classList.toggle('text-on-surface-variant', item !== button);
+                });
+                rows.forEach((row) => {
+                    const status = row.dataset.status || '';
+                    row.classList.toggle('hidden', filter !== 'all' && !status.includes(filter));
+                });
+            });
+        });
+    });
+</script>
 </body></html>

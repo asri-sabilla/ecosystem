@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<style>
+<style>html{font-size:14px}
         body { font-family: 'Inter', sans-serif; }
         .material-symbols-outlined {
             font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
@@ -123,37 +123,36 @@
 </div>
 </div>
 <nav class="flex-1 flex flex-col gap-1">
-<a class="text-on-surface-variant flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 hover:text-primary" href="#">
+<a class="text-on-surface-variant flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 hover:text-primary" href="{{ route('admin.dashboard') }}">
 <span class="material-symbols-outlined mr-3" data-icon="dashboard">dashboard</span>
 <span class="font-label-md text-label-md">Dashboard</span>
 </a>
-<a class="text-primary font-bold bg-secondary-container/30 border-r-4 border-primary flex items-center px-6 py-3" href="#">
+<a class="text-primary font-bold bg-secondary-container/30 border-r-4 border-primary flex items-center px-6 py-3" href="{{ route('admin.produk') }}">
 <span class="material-symbols-outlined mr-3" data-icon="inventory_2">inventory_2</span>
 <span class="font-label-md text-label-md">Products</span>
 </a>
-<a class="text-on-surface-variant flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 hover:text-primary" href="#">
+<a class="text-on-surface-variant flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 hover:text-primary" href="{{ route('admin.order') }}">
 <span class="material-symbols-outlined mr-3" data-icon="shopping_cart">shopping_cart</span>
 <span class="font-label-md text-label-md">Orders</span>
 </a>
-<a class="text-on-surface-variant flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 hover:text-primary" href="#">
+<a class="text-on-surface-variant flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 hover:text-primary" href="{{ route('admin.karyawan') }}">
+<span class="material-symbols-outlined mr-3">badge</span>
+<span class="font-label-md text-label-md">Karyawan</span>
+</a><a class="text-on-surface-variant flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 hover:text-primary" href="{{ route('admin.waste') }}">
 <span class="material-symbols-outlined mr-3" data-icon="recycling">recycling</span>
 <span class="font-label-md text-label-md">Waste Management</span>
 </a>
-<a class="text-on-surface-variant flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 hover:text-primary" href="#">
+<a class="text-on-surface-variant flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 hover:text-primary" href="{{ route('admin.analytics') }}">
 <span class="material-symbols-outlined mr-3" data-icon="analytics">analytics</span>
 <span class="font-label-md text-label-md">Analytics</span>
 </a>
-<a class="text-on-surface-variant flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 hover:text-primary" href="#">
+<a class="text-on-surface-variant flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 hover:text-primary" href="{{ route('admin.report') }}">
 <span class="material-symbols-outlined mr-3" data-icon="description">description</span>
 <span class="font-label-md text-label-md">Reports</span>
 </a>
-<a class="text-on-surface-variant flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 hover:text-primary mt-auto" href="#">
-<span class="material-symbols-outlined mr-3" data-icon="settings">settings</span>
-<span class="font-label-md text-label-md">Settings</span>
-</a>
 </nav>
 <div class="px-6 mt-4 pt-4 border-t border-surface-container">
-<a class="text-on-surface-variant flex items-center py-2 transition-colors hover:text-error" href="#">
+<a class="text-on-surface-variant flex items-center py-2 transition-colors hover:text-error" href="{{ route('logout') }}">
 <span class="material-symbols-outlined mr-3" data-icon="logout">logout</span>
 <span class="font-label-md text-label-md">Logout</span>
 </a>
@@ -167,7 +166,7 @@
 <div class="flex items-center flex-1 max-w-xl">
 <div class="relative w-full">
 <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
-<input class="w-full bg-surface-container-low border-none rounded-xl py-2 pl-10 pr-4 focus:ring-2 focus:ring-primary-container font-body-md text-body-md" placeholder="Cari SKU atau nama produk..." type="text"/>
+<input id="product-search" class="w-full bg-surface-container-low border-none rounded-xl py-2 pl-10 pr-4 focus:ring-2 focus:ring-primary-container font-body-md text-body-md" placeholder="Cari SKU atau nama produk..." type="text"/>
 </div>
 </div>
 <div class="flex items-center gap-4">
@@ -181,7 +180,6 @@
 <button class="bg-primary-container text-on-primary px-4 py-2 rounded-xl font-label-md text-label-md scale-98 active:scale-95 transition-all">
                             Create Report
                         </button>
-<img alt="Admin Avatar" class="w-10 h-10 rounded-full border-2 border-primary/20" data-alt="A professional headshot of a middle-aged male executive in a clean, minimalist corporate setting. He is wearing a dark, sustainable fabric blazer over a white shirt. The background is a blurred high-end office with soft green indoor plants and natural, diffused lighting that complements an eco-industrial aesthetic. The overall mood is focused, authoritative, and sophisticated." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6vvxCWLaFxkfkprbmSXGykUOWUVk1rvfIv1_wBuAqFh1pCOGgB53kPOPVLrkydwbClHgLUugb88_fTtjeaV6YQvX7e8owj8JZxz32y6uJcg2H_7SVwHMiDXv8qL8RUUniXqnTZJqUCdd825R4U46HfzEoSaZXQv5T9pEVWHxockQtG7DrTYDID61WxC-EKWYoDaGuMykDZ1smgsPI8crNPiZW3kVqfeEJeW-IM2FdsI67BrnCr2Y7P2iUgS72nnhiIEmyR37Gl9w"/>
 </div>
 </div>
 </header>
@@ -194,27 +192,58 @@
 <p class="text-on-surface-variant font-body-md text-body-md">Pantau stok dan kelola katalog produk industri Anda.</p>
 </div>
 <div class="flex items-center gap-3">
-<button class="flex items-center gap-2 px-4 py-2 bg-surface-container-highest text-on-surface border border-outline-variant rounded-xl font-label-md text-label-md hover:bg-surface-container transition-colors shadow-sm">
-<span class="material-symbols-outlined text-[20px]" data-icon="description">description</span>
-                            Export Excel
-                        </button>
-<button class="flex items-center gap-2 px-4 py-2 bg-surface-container-highest text-on-surface border border-outline-variant rounded-xl font-label-md text-label-md hover:bg-surface-container transition-colors shadow-sm">
-<span class="material-symbols-outlined text-[20px]" data-icon="picture_as_pdf">picture_as_pdf</span>
-                            Export PDF
-                        </button>
-<button class="flex items-center gap-2 px-4 py-2 bg-primary-container text-on-primary rounded-xl font-label-md text-label-md shadow-lg shadow-primary-container/20">
+<a href="{{ route('admin.produk.export.excel') }}" class="flex items-center gap-2 px-4 py-2 bg-surface-container-highest text-on-surface border border-outline-variant rounded-xl font-label-md text-label-md hover:bg-surface-container transition-colors shadow-sm"><span class="material-symbols-outlined text-[20px]" data-icon="description">description</span>Export Excel</a>
+<a href="{{ route('admin.produk.export.pdf') }}" class="flex items-center gap-2 px-4 py-2 bg-surface-container-highest text-on-surface border border-outline-variant rounded-xl font-label-md text-label-md hover:bg-surface-container transition-colors shadow-sm"><span class="material-symbols-outlined text-[20px]" data-icon="picture_as_pdf">picture_as_pdf</span>Export PDF</a>
+<button type="button" id="open-product-modal" class="flex items-center gap-2 px-4 py-2 bg-primary-container text-on-primary rounded-xl font-label-md text-label-md shadow-lg shadow-primary-container/20">
 <span class="material-symbols-outlined text-[20px]" data-icon="add">add</span>
                             Tambah Produk
                         </button>
 </div>
 </div>
-<!-- Toolbar & Filter -->
+@if(session('success'))
+<div class="mb-lg rounded-xl bg-secondary-container/60 p-md text-primary font-label-md">{{ session('success') }}</div>
+@endif
+@if($errors->any())
+<div class="mb-lg rounded-xl bg-error-container p-md text-error font-label-md">{{ $errors->first() }}</div>
+@endif
+<div id="product-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/40 px-4 py-8 backdrop-blur-sm">
+<div class="w-full max-w-5xl rounded-xl bg-surface-container-lowest shadow-2xl border border-outline-variant/30 max-h-[92vh] overflow-y-auto">
+<form id="add-product-form" method="POST" action="{{ route('admin.produk.store') }}" class="p-lg grid gap-md">
+@csrf
+<div class="flex items-start justify-between gap-4 border-b border-outline-variant/20 pb-md">
+<div>
+<h3 class="font-headline-md text-headline-md text-primary">Tambah Produk</h3>
+<p class="text-on-surface-variant text-body-md">Produk baru langsung masuk database dan tampil di marketplace user.</p>
+</div>
+<button type="button" id="close-product-modal" class="p-2 rounded-lg hover:bg-surface-container-high text-on-surface-variant"><span class="material-symbols-outlined">close</span></button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-md">
+<input name="name" value="{{ old('name') }}" class="bg-surface border-outline-variant rounded-lg" placeholder="Nama produk" required>
+<select name="category" class="bg-surface border-outline-variant rounded-lg" required>
+<option value="" disabled {{ old('category') ? '' : 'selected' }}>Pilih kategori</option>
+<option value="Pupuk Padat" {{ old('category') === 'Pupuk Padat' ? 'selected' : '' }}>Padat</option>
+<option value="Pupuk Cair" {{ old('category') === 'Pupuk Cair' ? 'selected' : '' }}>Cair</option>
+<option value="Kerajinan" {{ old('category') === 'Kerajinan' ? 'selected' : '' }}>Kerajinan</option>
+</select>
+<input name="price" value="{{ old('price') }}" type="number" min="0" class="bg-surface border-outline-variant rounded-lg" placeholder="Harga" required>
+<input name="stock" value="{{ old('stock') }}" type="number" min="0" class="bg-surface border-outline-variant rounded-lg" placeholder="Stok" required>
+<input name="badge" value="{{ old('badge') }}" class="bg-surface border-outline-variant rounded-lg" placeholder="Badge opsional">
+<input name="image_url" value="{{ old('image_url') }}" type="url" class="bg-surface border-outline-variant rounded-lg xl:col-span-3" placeholder="URL gambar produk" required>
+<textarea name="description" class="bg-surface border-outline-variant rounded-lg md:col-span-2 xl:col-span-4" rows="4" placeholder="Deskripsi produk" required>{{ old('description') }}</textarea>
+</div>
+<div class="flex justify-end gap-sm pt-sm">
+<button type="button" id="cancel-product-modal" class="px-4 py-2 rounded-xl border border-outline-variant text-on-surface hover:bg-surface-container-high">Batal</button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary-container text-on-primary rounded-xl font-label-md text-label-md shadow-lg shadow-primary-container/20"><span class="material-symbols-outlined text-[20px]">save</span>Simpan Produk</button>
+</div>
+</form>
+</div>
+</div>`r`n<!-- Toolbar & Filter -->
 <div class="bg-surface-container-lowest p-md rounded-xl shadow-[0px_4px_20px_rgba(27,67,50,0.06)] mb-lg flex flex-wrap items-center gap-4 border border-outline-variant/30">
 <div class="flex items-center gap-2 bg-surface p-1 rounded-lg border border-outline-variant/50">
-<button class="px-4 py-1.5 rounded-md font-label-md text-label-md bg-secondary-container/50 text-primary-container font-bold">Semua</button>
-<button class="px-4 py-1.5 rounded-md font-label-md text-label-md text-on-surface-variant hover:bg-surface-container transition-colors">Padat</button>
-<button class="px-4 py-1.5 rounded-md font-label-md text-label-md text-on-surface-variant hover:bg-surface-container transition-colors">Cair</button>
-<button class="px-4 py-1.5 rounded-md font-label-md text-label-md text-on-surface-variant hover:bg-surface-container transition-colors">Kerajinan</button>
+<button type="button" data-category-filter="semua" class="category-filter px-4 py-1.5 rounded-md font-label-md text-label-md bg-secondary-container/50 text-primary-container font-bold">Semua</button>
+<button type="button" data-category-filter="padat" class="category-filter px-4 py-1.5 rounded-md font-label-md text-label-md text-on-surface-variant hover:bg-surface-container transition-colors">Padat</button>
+<button type="button" data-category-filter="cair" class="category-filter px-4 py-1.5 rounded-md font-label-md text-label-md text-on-surface-variant hover:bg-surface-container transition-colors">Cair</button>
+<button type="button" data-category-filter="kerajinan" class="category-filter px-4 py-1.5 rounded-md font-label-md text-label-md text-on-surface-variant hover:bg-surface-container transition-colors">Kerajinan</button>
 </div>
 <div class="ml-auto flex items-center gap-3">
 <div class="text-on-surface-variant font-label-sm text-label-sm">Show:</div>
@@ -242,113 +271,53 @@
 </tr>
 </thead>
 <tbody class="divide-y divide-outline-variant/10">
-<!-- Row 1 -->
-<tr class="hover:bg-secondary-container/5 transition-colors">
+@forelse ($products as $product)
+<tr class="product-row hover:bg-secondary-container/5 transition-colors" data-category="{{ strtolower($product->category) }}" data-search="{{ strtolower($product->name . ' PRD-' . str_pad($product->id, 4, '0', STR_PAD_LEFT)) }}">
 <td class="px-lg py-4">
-<img class="w-12 h-12 rounded-lg object-cover border border-outline-variant/30" data-alt="Close-up of recycled high-density polyethylene pellets used in industrial manufacturing. The pellets are clean, uniform, and displayed in a professional, brightly lit studio setting with a clean white background. The lighting highlights the texture and quality of the raw material, reflecting an eco-friendly and industrial efficiency theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGEUl4dDkwdwgfqFmSobzu80ZpCxflsYH5Q0Kkpyf_Ug7QngPvxXpSUi46-8sKyDsBsi5x89ledwiaIJKH3N9hXWfsdw4hMpsw4AAB7AO4m06E6cO-4r6N0B7i8sO2TXdzRH0ynOb_GmYi0PGSbDBsaq3XaHzvbUnsaStdnq6ChBOiWjRQzmEfXVNvP1LcmIleqtl-UxXMhXCO0SiuXo4KILTnyp2xdRc7zUp8KHAkYtY04xffn1cpFJvebGe-5ygIO4dvyX-XXgg"/>
+<img class="w-12 h-12 rounded-lg object-cover border border-outline-variant/30" src="{{ $product->image_url }}" alt="{{ $product->name }}">
 </td>
 <td class="px-lg py-4">
-<div class="font-label-md text-label-md text-primary">Pelet Plastik Recycled A1</div>
-<div class="text-[11px] text-on-surface-variant">Eco-Polymer Grade</div>
+<div class="font-label-md text-label-md text-primary">{{ $product->name }}</div>
+<div class="text-[11px] text-on-surface-variant">{{ \Illuminate\Support\Str::limit($product->description, 54) }}</div>
 </td>
-<td class="px-lg py-4 font-body-md text-body-md text-on-surface">EP-9920-PL</td>
+<td class="px-lg py-4 font-body-md text-body-md text-on-surface">PRD-{{ str_pad($product->id, 4, '0', STR_PAD_LEFT) }}</td>
 <td class="px-lg py-4">
-<span class="px-3 py-1 bg-surface-container text-on-surface-variant rounded-full text-[11px] font-bold uppercase tracking-wider">Padat</span>
+<span class="px-3 py-1 bg-surface-container text-on-surface-variant rounded-full text-[11px] font-bold uppercase tracking-wider">{{ $product->category }}</span>
 </td>
 <td class="px-lg py-4">
-<div class="font-label-md text-label-md">1.240 Kg</div>
+<div class="font-label-md text-label-md {{ $product->stock <= 5 ? 'text-error' : '' }}">{{ number_format($product->stock, 0, ',', '.') }} Unit</div>
 <div class="w-24 h-1.5 bg-surface-container rounded-full mt-2 overflow-hidden">
-<div class="h-full bg-primary-container w-[80%] rounded-full"></div>
+<div class="h-full {{ $product->stock <= 5 ? 'bg-error' : 'bg-primary-container' }} rounded-full" style="width: {{ min(100, max(5, $product->stock)) }}%"></div>
 </div>
-</td>
-<td class="px-lg py-4 font-label-md text-label-md text-on-surface">Rp 12.500/kg</td>
-<td class="px-lg py-4">
-<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-secondary-fixed text-on-secondary-fixed-variant">
-<span class="w-1.5 h-1.5 rounded-full bg-on-secondary-fixed-variant mr-1.5"></span>
-                                            Sustainable
-                                        </span>
-</td>
-<td class="px-lg py-4">
-<div class="flex justify-center gap-2">
-<button class="p-2 text-on-surface-variant hover:text-primary-container transition-colors"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
-<button class="p-2 text-on-surface-variant hover:text-error transition-colors"><span class="material-symbols-outlined" data-icon="delete">delete</span></button>
-</div>
-</td>
-</tr>
-<!-- Row 2 - Low Stock -->
-<tr class="hover:bg-secondary-container/5 transition-colors">
-<td class="px-lg py-4">
-<img class="w-12 h-12 rounded-lg object-cover border border-outline-variant/30" data-alt="Refined recycled industrial oil in a clear glass sample container. The liquid is a golden-amber color, transparent and free of impurities. It is photographed on a minimalist laboratory bench with soft, professional lighting that emphasizes the clarity and quality of the sustainable chemical product. The scene conveys reliability and high-end industrial processing." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBURDWEPllazFOv_FPFihK_sKVPBhgA18_2FCkiWZ0DjYctEU-cx9-wLoiIEIAEvyPzEu0tiqGLq1ehKNptVYZlKvpcE7wZlILnO5zrwuYzU-rOYAs4onu17PHCCz_M8DFrNaxJmOL7bwexRK0BIZzFZ4o1k4imMO5Y6r-GwBQ_RshosSUUac_qIYEupuqRZiAG-a9f7Kgx12Sskc8SzyoNcnguMXA92sEPGSQ-6598z4aJw6qa_8r1JyoWhBSmTdZZgfvwXA6Dt8g"/>
-</td>
-<td class="px-lg py-4">
-<div class="font-label-md text-label-md text-primary">Bio-Solvent Industrial</div>
-<div class="text-[11px] text-on-surface-variant">Chemical Solutions</div>
-</td>
-<td class="px-lg py-4 font-body-md text-body-md text-on-surface">BS-4412-LQ</td>
-<td class="px-lg py-4">
-<span class="px-3 py-1 bg-surface-container text-on-surface-variant rounded-full text-[11px] font-bold uppercase tracking-wider">Cair</span>
-</td>
-<td class="px-lg py-4">
-<div class="font-label-md text-label-md text-error">45 Liter</div>
-<div class="w-24 h-1.5 bg-error-container rounded-full mt-2 overflow-hidden">
-<div class="h-full bg-error w-[15%] rounded-full"></div>
-</div>
+@if($product->stock <= 5)
 <div class="text-[10px] text-error mt-1 font-bold">LOW STOCK</div>
+@endif
 </td>
-<td class="px-lg py-4 font-label-md text-label-md text-on-surface">Rp 85.000/L</td>
+<td class="px-lg py-4 font-label-md text-label-md text-on-surface">Rp {{ number_format($product->price, 0, ',', '.') }}</td>
 <td class="px-lg py-4">
-<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container-high text-on-surface-variant">
-<span class="w-1.5 h-1.5 rounded-full bg-on-surface-variant mr-1.5"></span>
-                                            Reviewing
-                                        </span>
-</td>
-<td class="px-lg py-4">
-<div class="flex justify-center gap-2">
-<button class="p-2 text-on-surface-variant hover:text-primary-container transition-colors"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
-<button class="p-2 text-on-surface-variant hover:text-error transition-colors"><span class="material-symbols-outlined" data-icon="delete">delete</span></button>
-</div>
-</td>
-</tr>
-<!-- Row 3 -->
-<tr class="hover:bg-secondary-container/5 transition-colors">
-<td class="px-lg py-4">
-<img class="w-12 h-12 rounded-lg object-cover border border-outline-variant/30" data-alt="Elegantly crafted decorative panels made from compressed recycled textile waste. The panels show a unique marbled texture of various muted earth tones. The shot is an architectural interior detail, showcasing the application of sustainable materials in modern design. The atmosphere is warm, serene, and highlights the beauty of upcycled craft." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDJ4Z-ecwOH83wnxRdYERSp7fWIceUuIpTDDhgEB75Lj9ZfyUH4MsYbSL2xmA4U2_zhjL6Sl_QGOADt8SDPtGtfDqwaZxXwthDlbX6bwvkhEOyw0WvTlRXi7Cx-0a8uIhlXGJ0hC1sTTg-ewsm90EwYj9_MpXPvyzAIzU12T7vhkrWJ9f0FMQfaup_BNH4hFsPkHB5x2SKrciqEIVs0wR1h_-KmbJg-FgbQtkz6Ow5anUdYwqdAT_yCr_AfQW1gc_q1NJX-Ce1nPs"/>
-</td>
-<td class="px-lg py-4">
-<div class="font-label-md text-label-md text-primary">Eco-Craft Fiber Board</div>
-<div class="text-[11px] text-on-surface-variant">Interior Finishing</div>
-</td>
-<td class="px-lg py-4 font-body-md text-body-md text-on-surface">EC-0051-CR</td>
-<td class="px-lg py-4">
-<span class="px-3 py-1 bg-surface-container text-on-surface-variant rounded-full text-[11px] font-bold uppercase tracking-wider">Kerajinan</span>
-</td>
-<td class="px-lg py-4">
-<div class="font-label-md text-label-md">312 Units</div>
-<div class="w-24 h-1.5 bg-surface-container rounded-full mt-2 overflow-hidden">
-<div class="h-full bg-primary-container w-[45%] rounded-full"></div>
-</div>
-</td>
-<td class="px-lg py-4 font-label-md text-label-md text-on-surface">Rp 210.000/Unit</td>
-<td class="px-lg py-4">
-<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-secondary-fixed text-on-secondary-fixed-variant">
-<span class="w-1.5 h-1.5 rounded-full bg-on-secondary-fixed-variant mr-1.5"></span>
-                                            Sustainable
-                                        </span>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm {{ $product->stock > 0 ? 'bg-secondary-fixed text-on-secondary-fixed-variant' : 'bg-error-container text-error' }}">
+<span class="w-1.5 h-1.5 rounded-full {{ $product->stock > 0 ? 'bg-on-secondary-fixed-variant' : 'bg-error' }} mr-1.5"></span>
+{{ $product->stock > 0 ? ($product->badge ?: 'Available') : 'Out of Stock' }}
+</span>
 </td>
 <td class="px-lg py-4">
 <div class="flex justify-center gap-2">
-<button class="p-2 text-on-surface-variant hover:text-primary-container transition-colors"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
-<button class="p-2 text-on-surface-variant hover:text-error transition-colors"><span class="material-symbols-outlined" data-icon="delete">delete</span></button>
+<a href="{{ route('shop.index', ['search' => $product->name]) }}" class="p-2 text-on-surface-variant hover:text-primary-container transition-colors"><span class="material-symbols-outlined" data-icon="visibility">visibility</span></a>
 </div>
 </td>
 </tr>
+@empty
+<tr>
+<td colspan="8" class="px-lg py-10 text-center text-on-surface-variant">Belum ada produk di database. Tambahkan produk baru dari form di atas.</td>
+</tr>
+@endforelse
 </tbody>
 </table>
 </div>
 <!-- Pagination Footer -->
 <div class="px-lg py-4 bg-surface flex items-center justify-between border-t border-outline-variant/20">
 <div class="text-on-surface-variant font-label-md text-label-md">
-                            Menampilkan <span class="font-bold text-primary">1 - 3</span> dari 124 produk
+                            Menampilkan <span class="font-bold text-primary">{{ number_format($products->count(), 0, ',', '.') }}</span> produk
                         </div>
 <div class="flex items-center gap-1">
 <button class="p-2 rounded-lg hover:bg-surface-container transition-colors disabled:opacity-30" disabled="">
@@ -368,4 +337,109 @@
 </div>
 </main>
 </div>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const routes = {
+            dashboard: "{{ route('admin.dashboard') }}",
+            report: "{{ route('admin.report') }}"
+        };
+
+        const normalize = (value) => value.replace(/\s+/g, ' ').trim().toLowerCase();
+        const setActiveButton = (button) => {
+            const group = button.parentElement;
+            if (!group) return;
+
+            group.querySelectorAll('button').forEach((item) => {
+                item.classList.remove('bg-primary', 'text-white', 'shadow-md');
+                item.classList.add('text-on-surface-variant');
+            });
+
+            button.classList.add('bg-primary', 'text-white', 'shadow-md');
+            button.classList.remove('text-on-surface-variant');
+        };
+
+        const productModal = document.getElementById('product-modal');
+        const openProductModal = () => {
+            productModal?.classList.remove('hidden');
+            productModal?.classList.add('flex');
+        };
+        const closeProductModal = () => {
+            productModal?.classList.add('hidden');
+            productModal?.classList.remove('flex');
+        };
+
+        document.getElementById('open-product-modal')?.addEventListener('click', openProductModal);
+        document.getElementById('close-product-modal')?.addEventListener('click', closeProductModal);
+        document.getElementById('cancel-product-modal')?.addEventListener('click', closeProductModal);
+        productModal?.addEventListener('click', (event) => {
+            if (event.target === productModal) closeProductModal();
+        });
+
+        @if($errors->any())
+        openProductModal();
+        @endif
+
+        const productRows = Array.from(document.querySelectorAll('.product-row'));
+        const productSearch = document.getElementById('product-search');
+        let activeCategory = 'semua';
+        const applyProductFilters = () => {
+            const keyword = (productSearch?.value || '').trim().toLowerCase();
+            productRows.forEach((row) => {
+                const rowCategory = row.dataset.category || '';
+                const rowSearch = row.dataset.search || '';
+                const categoryMatch = activeCategory === 'semua' || rowCategory.includes(activeCategory);
+                const searchMatch = !keyword || rowSearch.includes(keyword);
+                row.classList.toggle('hidden', !(categoryMatch && searchMatch));
+            });
+        };
+
+        document.querySelectorAll('.category-filter').forEach((button) => {
+            button.addEventListener('click', () => {
+                activeCategory = button.dataset.categoryFilter || 'semua';
+                document.querySelectorAll('.category-filter').forEach((item) => {
+                    item.classList.remove('bg-secondary-container/50', 'text-primary-container', 'font-bold');
+                    item.classList.add('text-on-surface-variant');
+                });
+                button.classList.add('bg-secondary-container/50', 'text-primary-container', 'font-bold');
+                button.classList.remove('text-on-surface-variant');
+                applyProductFilters();
+            });
+        });
+        productSearch?.addEventListener('input', applyProductFilters);
+        document.querySelectorAll('button').forEach((button) => {
+            button.addEventListener('click', () => {
+                const label = normalize(button.textContent);
+
+                if (label.includes('admin panel')) {
+                    window.location.href = routes.dashboard;
+                    return;
+                }
+
+                if (label.includes('create report') || label.includes('generate laporan')) {
+                    window.location.href = routes.report;
+                    return;
+                }
+
+                if (label.includes('refresh')) {
+                    window.location.reload();
+                    return;
+                }
+
+                if (label.includes('print')) {
+                    window.print();
+                    return;
+                }
+
+                if (label.includes('export') || label.includes('download') || label.includes('pdf') || label.includes('csv') || label.includes('share') || label.includes('audit')) {
+                    alert('Fitur laporan siap diproses dari halaman Reports.');
+                    return;
+                }
+
+                if (button.closest('.flex') && !button.disabled) {
+                    setActiveButton(button);
+                }
+            });
+        });
+    });
+</script>
 </body></html>

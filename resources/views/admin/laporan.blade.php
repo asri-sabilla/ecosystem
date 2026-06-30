@@ -101,7 +101,7 @@
             },
         }
     </script>
-<style>
+<style>html{font-size:14px}
         body { font-family: 'Inter', sans-serif; background-color: #f9f9f9; }
         .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
         .custom-scrollbar::-webkit-scrollbar { width: 4px; height: 4px; }
@@ -123,37 +123,40 @@
 </div>
 </div>
 <nav class="flex-1 space-y-1">
-<a class="text-on-surface-variant flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 hover:text-primary" href="#">
+<a class="text-on-surface-variant flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 hover:text-primary" href="{{ route('admin.dashboard') }}">
 <span class="material-symbols-outlined mr-3" data-icon="dashboard">dashboard</span>
 <span class="font-label-md text-label-md">Dashboard</span>
 </a>
-<a class="text-on-surface-variant flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 hover:text-primary" href="#">
+<a class="text-on-surface-variant flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 hover:text-primary" href="{{ route('admin.produk') }}">
 <span class="material-symbols-outlined mr-3" data-icon="inventory_2">inventory_2</span>
 <span class="font-label-md text-label-md">Products</span>
 </a>
-<a class="text-on-surface-variant flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 hover:text-primary" href="#">
+<a class="text-on-surface-variant flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 hover:text-primary" href="{{ route('admin.order') }}">
 <span class="material-symbols-outlined mr-3" data-icon="shopping_cart">shopping_cart</span>
 <span class="font-label-md text-label-md">Orders</span>
 </a>
-<a class="text-on-surface-variant flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 hover:text-primary" href="#">
+<a class="text-on-surface-variant flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 hover:text-primary" href="{{ route('admin.karyawan') }}">
+<span class="material-symbols-outlined mr-3">badge</span>
+<span class="font-label-md text-label-md">Karyawan</span>
+</a><a class="text-on-surface-variant flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 hover:text-primary" href="{{ route('admin.waste') }}">
 <span class="material-symbols-outlined mr-3" data-icon="recycling">recycling</span>
 <span class="font-label-md text-label-md">Waste Management</span>
 </a>
-<a class="text-on-surface-variant flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 hover:text-primary" href="#">
+<a class="text-on-surface-variant flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 hover:text-primary" href="{{ route('admin.analytics') }}">
 <span class="material-symbols-outlined mr-3" data-icon="analytics">analytics</span>
 <span class="font-label-md text-label-md">Analytics</span>
 </a>
-<a class="text-primary font-bold bg-secondary-container/30 border-r-4 border-primary flex items-center px-6 py-3 transition-colors" href="#">
+<a class="text-primary font-bold bg-secondary-container/30 border-r-4 border-primary flex items-center px-6 py-3 transition-colors" href="{{ route('admin.report') }}">
 <span class="material-symbols-outlined mr-3" data-icon="description">description</span>
 <span class="font-label-md text-label-md">Reports</span>
 </a>
-<a class="text-on-surface-variant flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 hover:text-primary" href="#">
+<a class="text-on-surface-variant flex items-center px-6 py-3 transition-colors hover:bg-secondary-container/20 hover:text-primary" href="{{ route('home') }}">
 <span class="material-symbols-outlined mr-3" data-icon="settings">settings</span>
 <span class="font-label-md text-label-md">Settings</span>
 </a>
 </nav>
 <div class="px-6 mt-auto">
-<a class="text-on-surface-variant flex items-center py-3 transition-colors hover:text-error" href="#">
+<a class="text-on-surface-variant flex items-center py-3 transition-colors hover:text-error" href="{{ route('logout') }}">
 <span class="material-symbols-outlined mr-3" data-icon="logout">logout</span>
 <span class="font-label-md text-label-md">Logout</span>
 </a>
@@ -186,7 +189,6 @@
 <span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
                         Create Report
                     </button>
-<img alt="Admin Avatar" class="w-10 h-10 rounded-full object-cover border-2 border-white shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXmch7c8QARXGdokoLdn1BUrotxB4Squp8IU6qBnU5vPiyDm0bDhBL8WvupXxXo0ITldsI87BfsBBsiiPojluISqnnsw1rWuRCzL4klGHsQzcJrAh_4K2YpVGceJ1K4W8JI5pjAt-dIIMgS1x1gf-wl7C7IediQK0c2DhzjLr0E2tt7x-qx0RRbGPXq5V3pTlKfdPwE2e-YjVQE7MxVvYUZNZk5rC2FLYMVrAr7DjXH43kaQ-ezbXBLaH_RerFKQ9VaLqETRvim-A"/>
 </div>
 </div>
 </header>
@@ -284,14 +286,8 @@
 <h4 class="font-headline-md text-[18px] text-primary">Sales Performance Matrix</h4>
 </div>
 <div class="flex items-center gap-2">
-<button class="flex items-center gap-2 px-3 py-1.5 border border-outline-variant/40 rounded-lg text-label-md text-on-surface hover:bg-surface transition-colors">
-<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
-                                Export Excel
-                            </button>
-<button class="flex items-center gap-2 px-3 py-1.5 border border-outline-variant/40 rounded-lg text-label-md text-on-surface hover:bg-surface transition-colors">
-<span class="material-symbols-outlined text-[18px]" data-icon="picture_as_pdf">picture_as_pdf</span>
-                                PDF
-                            </button>
+<a href="{{ route('admin.analytics.export.excel') }}" class="flex items-center gap-2 px-3 py-1.5 border border-outline-variant/40 rounded-lg text-label-md text-on-surface hover:bg-surface transition-colors"><span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>Export Excel</a>
+<a href="{{ route('admin.analytics.report-ai.pdf') }}" class="flex items-center gap-2 px-3 py-1.5 border border-outline-variant/40 rounded-lg text-label-md text-on-surface hover:bg-surface transition-colors"><span class="material-symbols-outlined text-[18px]" data-icon="picture_as_pdf">picture_as_pdf</span>PDF</a>
 <button class="flex items-center gap-2 px-3 py-1.5 border border-outline-variant/40 rounded-lg text-label-md text-on-surface hover:bg-surface transition-colors">
 <span class="material-symbols-outlined text-[18px]" data-icon="csv">csv</span>
                                 CSV
@@ -440,4 +436,61 @@
 </div>
 </div>
 </main>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const routes = {
+            dashboard: "{{ route('admin.dashboard') }}",
+            report: "{{ route('admin.report') }}"
+        };
+
+        const normalize = (value) => value.replace(/\s+/g, ' ').trim().toLowerCase();
+        const setActiveButton = (button) => {
+            const group = button.parentElement;
+            if (!group) return;
+
+            group.querySelectorAll('button').forEach((item) => {
+                item.classList.remove('bg-primary', 'text-white', 'shadow-md');
+                item.classList.add('text-on-surface-variant');
+            });
+
+            button.classList.add('bg-primary', 'text-white', 'shadow-md');
+            button.classList.remove('text-on-surface-variant');
+        };
+
+        document.querySelectorAll('button').forEach((button) => {
+            button.addEventListener('click', () => {
+                const label = normalize(button.textContent);
+
+                if (label.includes('admin panel')) {
+                    window.location.href = routes.dashboard;
+                    return;
+                }
+
+                if (label.includes('create report') || label.includes('generate laporan')) {
+                    window.location.href = routes.report;
+                    return;
+                }
+
+                if (label.includes('refresh')) {
+                    window.location.reload();
+                    return;
+                }
+
+                if (label.includes('print')) {
+                    window.print();
+                    return;
+                }
+
+                if (label.includes('export') || label.includes('download') || label.includes('pdf') || label.includes('csv') || label.includes('share') || label.includes('audit')) {
+                    alert('Fitur laporan siap diproses dari halaman Reports.');
+                    return;
+                }
+
+                if (button.closest('.flex') && !button.disabled) {
+                    setActiveButton(button);
+                }
+            });
+        });
+    });
+</script>
 </body></html>

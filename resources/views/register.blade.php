@@ -3,36 +3,152 @@
 @section('title', 'Daftar - EcoSystem')
 
 @section('content')
-<main class="grid min-h-screen bg-[#0B2F23] md:grid-cols-[1fr_1fr]">
-    <section class="relative hidden overflow-hidden md:block">
-        <img class="eco-img" src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1500&q=80" alt="Hutan industri">
-        <div class="absolute inset-0 bg-[#0B2F23]/45"></div>
-        <div class="absolute bottom-12 left-12 max-w-xl text-white">
-            <span class="eco-badge bg-white/14 text-[#26E6A3]">Akun Pembeli</span>
-            <h1 class="mt-5 text-5xl font-extrabold">Bergabung dengan rantai pasok berkelanjutan.</h1>
-        </div>
-    </section>
-    <section class="grid place-items-center p-6">
-        <div class="w-full max-w-lg rounded-[28px] border border-white/18 bg-white/88 p-8 shadow-2xl backdrop-blur">
-            <a href="/" class="mb-7 flex items-center gap-3 text-[#0B2F23]">
-                <span class="grid h-10 w-10 place-items-center rounded-xl bg-[#0B2F23] text-[#26E6A3]"><i data-lucide="leaf" class="h-5 w-5"></i></span>
-                <span class="text-xl font-extrabold">EcoSystem</span>
+<main class="relative h-screen overflow-hidden bg-[#061C17]">
+    <img class="absolute inset-0 h-full w-full object-cover" src="https://images.unsplash.com/photo-1473773508845-188df298d2d1?auto=format&fit=crop&w=1800&q=85" alt="Hutan hijau dengan kawasan industri">
+    <div class="absolute inset-0 bg-gradient-to-r from-[#061C17]/88 via-[#0B2F23]/52 to-[#061C17]/38"></div>
+    <div class="absolute inset-0 bg-black/10"></div>
+
+<section class="eco-container relative grid h-full items-center gap-10 text-white lg:grid-cols-[1.05fr_.95fr]">
+        <div class="max-w-2xl">
+            <a href="/" class="mb-10 inline-flex items-center gap-3">
+                <span class="grid h-10 w-10 place-items-center rounded-full bg-white/12 text-[#26E6A3] backdrop-blur"><i data-lucide="recycle" class="h-6 w-6"></i></span>
+                <span class="text-2xl font-extrabold">EcoSystem</span>
             </a>
-            <h2 class="text-3xl font-extrabold text-[#0B2F23]">Daftar Akun</h2>
-            @if($errors->any())
-            <div class="mt-5 rounded-2xl bg-red-50 p-4 text-sm font-bold text-red-700">{{ $errors->first() }}</div>
-            @endif
-            <form method="POST" action="{{ route('register.store') }}" class="mt-7 grid gap-4">
-                @csrf
-                <label class="relative"><i data-lucide="user" class="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400"></i><input name="name" value="{{ old('name') }}" class="eco-input pl-12" placeholder="Nama lengkap" required></label>
-                <label class="relative"><i data-lucide="phone" class="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400"></i><input name="phone" value="{{ old('phone') }}" class="eco-input pl-12" placeholder="Nomor telepon"></label>
-                <label class="relative"><i data-lucide="mail" class="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400"></i><input name="email" value="{{ old('email') }}" class="eco-input pl-12" type="email" placeholder="Email" required></label>
-                <label class="relative"><i data-lucide="lock" class="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400"></i><input name="password" class="eco-input pl-12" type="password" placeholder="Kata sandi" required></label>
-                <label class="relative"><i data-lucide="lock-keyhole" class="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400"></i><input name="password_confirmation" class="eco-input pl-12" type="password" placeholder="Ulangi kata sandi" required></label>
-                <button class="eco-btn eco-btn-primary mt-2">Buat Akun</button>
-            </form>
-            <p class="mt-6 text-center text-sm text-slate-600">Sudah punya akun? <a href="/login" class="eco-link">Masuk</a></p>
+            <h1 class="text-4xl font-extrabold leading-tight md:text-6xl">Inovasi Hijau untuk Ekonomi Berkelanjutan.</h1>
+            <p class="mt-7 max-w-xl text-base leading-8 text-white/78 md:text-lg">Bangun akun untuk mulai bertransaksi produk hijau, mengelola pesanan, dan ikut memperkuat rantai pasok industri berkelanjutan.</p>
+            <div class="mt-10 flex gap-12">
+                <div>
+                    <strong class="block text-3xl font-extrabold text-[#5EF0B3]">85%</strong>
+                    <span class="text-sm text-white/68">Efisiensi Limbah</span>
+                </div>
+                <div>
+                    <strong class="block text-3xl font-extrabold text-[#5EF0B3]">1.2k+</strong>
+                    <span class="text-sm text-white/68">Mitra Industri</span>
+                </div>
+            </div>
         </div>
-    </section>
-</main>
-@endsection
+
+        <div class="w-full max-w-md justify-self-center rounded-2xl border border-white/25 bg-white/72 p-6 text-[#0F172A] shadow-2xl shadow-black/25 backdrop-blur-xl">
+            <h2 class="text-xl font-extrabold">Daftar Akun</h2>
+            <p class="mt-3 leading-7 text-slate-700">Isi data berikut untuk membuat akun EcoSystem.</p>
+            @if($errors->any())
+            <div class="mt-5 rounded-xl bg-red-50 p-4 text-sm font-bold text-red-700">{{ $errors->first() }}</div>
+            @endif
+            <form method="POST" action="{{ route('register.store') }}" class="mt-6 grid gap-4">
+                @csrf
+
+                <label class="relative">
+                    <i data-lucide="user"
+                        class="absolute left-6 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-500 z-10">
+                    </i>
+
+                    <input
+                        name="name"
+                        class="eco-input border-white/50 bg-[#EEF4FF]/90 py-3.5 pl-16"
+                        placeholder="Nama lengkap">
+                </label>
+
+                <label class="relative">
+                    <i data-lucide="phone"
+                        class="absolute left-6 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-500 z-10">
+                    </i>
+
+                    <input
+                        name="phone"
+                        class="eco-input border-white/50 bg-[#EEF4FF]/90 py-3.5 pl-16"
+                        placeholder="Nomor telepon">
+                </label>
+
+                <label class="relative">
+                    <i data-lucide="mail"
+                        class="absolute left-6 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-500 z-10">
+                    </i>
+
+                    <input
+                        name="email"
+                        class="eco-input border-white/50 bg-[#EEF4FF]/90 py-3.5 pl-16"
+                        placeholder="nama@perusahaan.com">
+                </label>
+
+                <!-- PASSWORD -->
+
+                <label class="relative">
+                    <i data-lucide="lock"
+                        class="absolute left-5 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-500 z-10">
+                    </i>
+
+                    <input
+                        id="registerPassword"
+                        name="password"
+                        type="password"
+                        class="eco-input border-white/50 bg-[#EEF4FF]/90 py-3.5 pl-16"
+                        placeholder="Kata sandi">
+
+                    <button
+                        type="button"
+                        onclick="togglePassword('registerPassword','registerEye')"
+                        class="absolute right-5 top-1/2 -translate-y-1/2 text-slate-500 z-10">
+
+                        <i id="registerEye"
+                            data-lucide="eye-off"
+                            class="h-5 w-5">
+                        </i>
+
+                    </button>
+                </label>
+
+                <!-- KONFIRMASI PASSWORD -->
+
+                <label class="relative">
+                    <i data-lucide="lock-keyhole"
+                        class="absolute left-5 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-500 z-10">
+                    </i>
+
+                    <input
+                        id="confirmPassword"
+                        name="password_confirmation"
+                        type="password"
+                        class="eco-input border-white/50 bg-[#EEF4FF]/90 py-3.5 pl-16"
+                        placeholder="Ulangi kata sandi">
+
+                    <button
+                        type="button"
+                        onclick="togglePassword('confirmPassword','confirmEye')"
+                        class="absolute right-5 top-1/2 -translate-y-1/2 text-slate-500 z-10">
+
+                        <i id="confirmEye"
+                            data-lucide="eye-off"
+                            class="h-5 w-5">
+                        </i>
+
+                    </button>
+                </label>
+
+                <button class="eco-btn mt-2 w-full rounded-md bg-[#064E3B] py-3.5 text-white shadow-xl shadow-emerald-950/20 hover:bg-[#043B2E]">
+                    Daftar Sekarang
+                </button>
+            </form>
+            @push('scripts')
+            <script>
+                function togglePassword(inputId, eyeId) {
+
+                    const input = document.getElementById(inputId);
+                    const eye = document.getElementById(eyeId);
+
+                    if (input.type === 'password') {
+
+                        input.type = 'text';
+                        eye.setAttribute('data-lucide', 'eye');
+
+                    } else {
+
+                        input.type = 'password';
+                        eye.setAttribute('data-lucide', 'eye-off');
+
+                    }
+
+                    lucide.createIcons();
+                }
+            </script>
+            @endpush
+            @endsection
